@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seite nicht gefunden · Stacs</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f6f5f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e0f19" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/png" href="/assets/stacs-icon-light.png">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<style>
+/* 404 – gleiche Farben, Schriften und Wortmarke wie die Startseite */
+:root{--brand:#5B63F5;--brand-button:#5B63F5;--glow:rgba(91,99,245,.22);--bg:#f6f5f9;--fg:#1d1d1f;--fg2:#6e6e73;--show-light:block;--show-dark:none;color-scheme:light;
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,system-ui,sans-serif}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--brand:#7C83FF;--brand-button:#5B63F5;--glow:rgba(91,99,245,.28);--bg:#0e0f19;--fg:#f5f5f7;--fg2:#a1a1a6;--show-light:none;--show-dark:block;color-scheme:dark}}
+:root[data-theme="dark"]{--brand:#7C83FF;--brand-button:#5B63F5;--glow:rgba(91,99,245,.28);--bg:#0e0f19;--fg:#f5f5f7;--fg2:#a1a1a6;--show-light:none;--show-dark:block;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:32px 20px;background:var(--bg);color:var(--fg);font-family:var(--font);-webkit-font-smoothing:antialiased;text-align:center}
+.logo-light{display:var(--show-light)}.logo-dark{display:var(--show-dark)}
+.brandmark{display:inline-flex;align-items:center;gap:12px;color:var(--fg);text-decoration:none}
+.mark-sym{display:block;width:42px;height:37.15px}.mark-sym svg{width:100%;height:100%}
+.mark-word{font-family:'Baloo 2',var(--font);font-weight:800;font-size:40px;line-height:1;letter-spacing:-.03em;padding-top:.1em}
+.code{margin:40px 0 0;font-size:15px;font-weight:600;color:var(--brand);font-variant-numeric:tabular-nums}
+h1{margin:10px 0 0;font-size:clamp(28px,6vw,40px);line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
+p.sub{margin:14px auto 0;max-width:420px;font-size:17px;line-height:1.5;color:var(--fg2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:30px;padding:0 22px;border-radius:999px;background:var(--brand-button);color:#fff;font:600 15px/1 var(--font);text-decoration:none;box-shadow:0 8px 24px var(--glow)}
+.btn:focus-visible,.brandmark:focus-visible{outline:3px solid var(--brand);outline-offset:4px}
+</style>
+</head>
+<body>
+<main>
+  <a class="brandmark" href="/" aria-label="Stacs"><span class="mark-sym" aria-hidden="true"><svg class="logo-light" viewBox="148 178 728 644"><rect x="245.5" y="178.25" width="533" height="182" rx="59.8" fill="#C7C7FA"/><rect x="197.4" y="275.75" width="629.2" height="195" rx="67.6" fill="#9EA1FA"/><rect x="148" y="387.55" width="728" height="434.2" rx="111.8" fill="#5B63F5"/><rect x="259.8" y="654.05" width="196.3" height="42.9" rx="21.45" fill="#EDEDFC"/></svg><svg class="logo-dark" viewBox="148 178 728 644"><rect x="245.5" y="178.25" width="533" height="182" rx="59.8" fill="#323466"/><rect x="197.4" y="275.75" width="629.2" height="195" rx="67.6" fill="#5155A6"/><rect x="148" y="387.55" width="728" height="434.2" rx="111.8" fill="#7C83FF"/><rect x="259.8" y="654.05" width="196.3" height="42.9" rx="21.45" fill="#F5F5F7"/></svg></span><span class="mark-word">Stacs</span></a>
+  <p class="code">404</p>
+  <h1 data-en="This page doesn’t exist.">Diese Seite gibt es nicht.</h1>
+  <p class="sub" data-en="Maybe the address has a typo, or the page has moved.">Vielleicht hat sich in der Adresse ein Tippfehler eingeschlichen, oder die Seite ist umgezogen.</p>
+  <a class="btn" href="/" data-en="Back to home">Zur Startseite</a>
+</main>
+<script>
+(function(){
+  var r=document.documentElement;
+  try{var t=localStorage.getItem('stacs-theme');if(t==='light'||t==='dark')r.setAttribute('data-theme',t);}catch(e){}
+  var en=false;
+  try{var l=localStorage.getItem('stacs-lang');en=l?l==='en':!/^de\b/i.test(navigator.language||'de');}catch(e){}
+  if(en){r.lang='en';document.title='Page not found · Stacs';
+    Array.prototype.forEach.call(document.querySelectorAll('[data-en]'),function(el){el.textContent=el.getAttribute('data-en');});}
+})();
+</script>
+</body>
+</html>

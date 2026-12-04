@@ -10,13 +10,26 @@
 <meta name="format-detection" content="telephone=no">
 <meta name="apple-mobile-web-app-title" content="Stacs">
 <link rel="canonical" href="https://stacs.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Stacs">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="Stacs – Alles Wichtige an einem Ort">
+<meta property="og:description" content="Stacs – Ausweise, Verträge, Versicherungen und Karten sicher an einem Ort. Offline, privat, ohne Konto.">
+<meta property="og:url" content="https://stacs.app/">
+<meta property="og:image" content="https://stacs.app/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Stacs – Logo und „Alles Wichtige. Sicher an einem Ort.“">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="icon" type="image/png" href="assets/stacs-icon-light.png">
 <link rel="apple-touch-icon" href="assets/stacs-icon-light.png">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <style>
 /* Layout: Apple-artige Erzählung – Text scrollt links, ein schwebender iPhone-Bildschirm steht rechts und wechselt mit */
 :root{
-  --brand:#5B63F5; --brand-ink:#4950E0; --on-brand:#ffffff;
+  --brand:#5B63F5; --brand-button:#5B63F5; --brand-ink:#4950E0; --on-brand:#ffffff;
   --bg:#f6f5f9; --wash-a:#F4F7FD; --wash-b:#FBF4EF; --wash-c:#F6F2FB; --blob-a:rgba(91,99,245,.16); --blob-b:rgba(255,158,109,.18); --veil:rgba(246,246,251,.82); --veil-0:rgba(246,246,251,0); --bg-clear:rgba(246,245,249,0); --bg-alt:rgba(255,255,255,.45); --fg:#1d1d1f; --fg2:#6e6e73; --fg3:rgba(29,29,31,.18); --line:rgba(20,20,40,.09);
   --glass:rgba(255,255,255,.66); --glass-strong:rgba(255,255,255,.88); --glass-edge:rgba(255,255,255,.9); --shade:rgba(20,20,60,.10);
   --tile:#ffffff; --device-line:rgba(20,20,40,.14); --device-ring:rgba(20,20,40,.035);
@@ -27,20 +40,20 @@
   --ease:cubic-bezier(.2,.8,.2,1);
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --brand:#7C83FF; --brand-ink:#A3A8FF; --on-brand:#ffffff;
+  --brand:#7C83FF; --brand-button:#5B63F5; --brand-ink:#A3A8FF; --on-brand:#ffffff;
   --bg:#0e0f19; --wash-a:#0A0C14; --wash-b:#11131F; --wash-c:#171426; --blob-a:rgba(129,140,255,.22); --blob-b:rgba(255,143,107,.16); --veil:rgba(14,15,25,.82); --veil-0:rgba(14,15,25,0); --bg-clear:rgba(14,15,25,0); --bg-alt:rgba(255,255,255,.035); --fg:#f5f5f7; --fg2:#a1a1a6; --fg3:rgba(245,245,247,.2); --line:rgba(255,255,255,.1);
   --glass:rgba(28,28,32,.6); --glass-strong:rgba(48,48,54,.85); --glass-edge:rgba(255,255,255,.12); --shade:rgba(0,0,0,.55);
   --tile:#0f0f12; --device-line:rgba(255,255,255,.16); --device-ring:rgba(255,255,255,.035);
   --app-bg:#0a0a0c; --app-card:#16171D; --app-fg:#f5f5f7; --app-fg2:#9a9aa0; --app-glass:rgba(44,44,48,.72); --app-line:rgba(255,255,255,.08);
-  --glow:rgba(124,131,255,.2); --show-light:none; --show-dark:block; color-scheme:dark;
+  --glow:rgba(91,99,245,.28); --show-light:none; --show-dark:block; color-scheme:dark;
 }}
 :root[data-theme="dark"]{
-  --brand:#7C83FF; --brand-ink:#A3A8FF; --on-brand:#ffffff;
+  --brand:#7C83FF; --brand-button:#5B63F5; --brand-ink:#A3A8FF; --on-brand:#ffffff;
   --bg:#0e0f19; --wash-a:#0A0C14; --wash-b:#11131F; --wash-c:#171426; --blob-a:rgba(129,140,255,.22); --blob-b:rgba(255,143,107,.16); --veil:rgba(14,15,25,.82); --veil-0:rgba(14,15,25,0); --bg-clear:rgba(14,15,25,0); --bg-alt:rgba(255,255,255,.035); --fg:#f5f5f7; --fg2:#a1a1a6; --fg3:rgba(245,245,247,.2); --line:rgba(255,255,255,.1);
   --glass:rgba(28,28,32,.6); --glass-strong:rgba(48,48,54,.85); --glass-edge:rgba(255,255,255,.12); --shade:rgba(0,0,0,.55);
   --tile:#0f0f12; --device-line:rgba(255,255,255,.16); --device-ring:rgba(255,255,255,.035);
   --app-bg:#0a0a0c; --app-card:#16171D; --app-fg:#f5f5f7; --app-fg2:#9a9aa0; --app-glass:rgba(44,44,48,.72); --app-line:rgba(255,255,255,.08);
-  --glow:rgba(124,131,255,.2); --show-light:none; --show-dark:block; color-scheme:dark;
+  --glow:rgba(91,99,245,.28); --show-light:none; --show-dark:block; color-scheme:dark;
 }
 html{scroll-behavior:smooth}
 /* iOS & iPadOS: keine Schriftvergrößerung im Querformat, kein grauer Tipp-Blitz,
@@ -65,8 +78,8 @@ h1,h2,h3{text-wrap:balance}
 .topbar.scrolled .nav{background:var(--glass-strong);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 14px 40px var(--shade)}
 .brandmark{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;letter-spacing:-.01em;color:var(--fg);justify-self:start}
 .brandmark:hover{text-decoration:none}
-@media (hover:hover){.brandmark:hover .c1{transform:translateY(-.06em)}.brandmark:hover .c2{transform:translateY(-.03em)}}
-.mark-sym i{transition:transform .4s var(--ease)}
+@media (hover:hover){.brandmark:hover .c1,.brandmark:hover .ln{transform:translateY(-6.7%)}.brandmark:hover .c2{transform:translateY(-3.4%)}}
+.mark-sym rect{transition:transform .4s var(--ease)}
 .navlinks{display:flex;gap:2px;margin-left:8px}
 .navlinks a{color:var(--fg);font-size:14px;padding:10px 13px;border-radius:999px;opacity:.78;transition:opacity .2s,background .2s}
 @media (hover:hover){.navlinks a:hover{opacity:1;background:var(--line);text-decoration:none}}
@@ -74,7 +87,7 @@ h1,h2,h3{text-wrap:balance}
 .btn{appearance:none;border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;font:600 15px/1 var(--font);white-space:nowrap;transition:transform .2s var(--ease),filter .2s,background .2s,box-shadow .3s}
 .btn:hover{text-decoration:none}
 .btn:active{transform:scale(.96)}
-.btn-primary{background:var(--brand);color:var(--on-brand);box-shadow:0 8px 24px var(--glow)}
+.btn-primary{background:var(--brand-button);color:var(--on-brand);box-shadow:0 8px 24px var(--glow)}
 @media (hover:hover){.btn-primary:hover{filter:brightness(1.07);box-shadow:0 12px 32px var(--glow)}}
 .btn-ghost{color:var(--fg)}
 @media (hover:hover){.btn-ghost:hover{background:var(--glass-strong)}}
@@ -234,6 +247,12 @@ h1,h2,h3{text-wrap:balance}
 .fine{font-size:13px;color:var(--fg2);margin-top:18px}
 .footer{border-top:1px solid var(--line);padding-block:52px 44px;font-size:13px;color:var(--fg2)}
 .fcols{display:grid;grid-template-columns:1.4fr repeat(3,minmax(0,1fr));gap:32px}
+/* Social Media: nur Symbole (Fußzeile + Startbereich). Neuer Kanal = ein weiterer <a> in beiden .socrow */
+.socrow{display:flex;gap:10px;flex-wrap:wrap}
+.socrow a{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--line);color:var(--fg);transition:background .2s,color .2s}
+@media (hover:hover){.socrow a:hover{background:var(--brand-button);color:#fff;text-decoration:none}}
+.fcols .socrow{margin-top:18px}
+.herorow{margin-top:22px}
 .fcols h4{font-size:13px;color:var(--fg);margin:0 0 12px}
 .fcols ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
 .fcols a{color:var(--fg2)} .fcols a:hover{color:var(--fg)}
@@ -308,15 +327,12 @@ h1,h2,h3{text-wrap:balance}
 .iconbtn.spin svg{animation:spin .5s var(--ease)}
 @keyframes spin{from{transform:rotate(-90deg) scale(.6);opacity:0}to{transform:none;opacity:1}}
 .langbtn.spin span{animation:spin .5s var(--ease)}
-/* Logo B · Stapel: drei Karten + Schriftzug */
-.brandmark{gap:9px}
-.mark-sym{position:relative;display:inline-block;width:1.08em;height:1em;font-size:26px;flex:none}
-.mark-sym i{position:absolute;display:block;background:var(--brand)}
-.mark-sym .c3{left:.146em;top:.042em;width:.79em;height:.23em;border-radius:.094em;opacity:.35}
-.mark-sym .c2{left:.073em;top:.1875em;width:.9375em;height:.27em;border-radius:.104em;opacity:.6}
-.mark-sym .c1{left:0;top:.354em;width:1.083em;height:.646em;border-radius:.167em}
-.mark-sym .ln{left:.167em;top:.75em;width:.29em;height:.0625em;border-radius:.03em;background:#fff;opacity:.9}
-.mark-word{font-family:'Baloo 2',var(--font);font-weight:800;font-size:25px;line-height:1;letter-spacing:-.03em;padding-top:4px}
+/* Wortmarke R1: Stapel-Symbol (feste Farben wie im App-Symbol) + Schriftzug Baloo 2 */
+.brandmark{gap:7.5px}
+.mark-sym{display:block;width:26.25px;height:23.2px;flex:none}
+.mark-sym svg{width:100%;height:100%;overflow:visible}
+.mark-sym rect{transform-box:view-box}
+.mark-word{font-family:'Baloo 2',var(--font);font-weight:800;font-size:25px;line-height:1;letter-spacing:-.03em;padding-top:.1em}
 /* Preise: vier Pläne wie die Paywall der App */
 .plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:56px}
 .plan{position:relative;background:var(--tile);border:1px solid var(--line);border-radius:26px;padding:28px 26px;display:flex;flex-direction:column;transition:background .4s}
@@ -333,7 +349,7 @@ h1,h2,h3{text-wrap:balance}
 .legend{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:28px 0 0;font-size:14px;color:var(--fg2)}
 .legend .abo{margin-left:0}
 .nm-note{margin:28px 0 0;padding-top:20px;border-top:1px solid var(--line);font-size:14px;line-height:1.55;color:var(--fg2)}
-.plan .badge{position:absolute;top:-12px;left:24px;font-size:12px;font-weight:700;padding:5px 10px;border-radius:99px;background:var(--brand);color:#fff}
+.plan .badge{position:absolute;top:-12px;left:24px;font-size:12px;font-weight:700;padding:5px 10px;border-radius:99px;background:var(--brand-button);color:#fff}
 .fine-l{font-size:13px;line-height:1.55;color:var(--fg2);margin:20px 0 0;max-width:60em}
 @media (min-width:901px) and (max-width:1180px){.plans{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}}
 @media (max-width:900px){.plans{grid-template-columns:minmax(0,1fr);row-gap:28px}}
@@ -346,7 +362,7 @@ h1,h2,h3{text-wrap:balance}
 <div class="topbar" id="topbar">
 <header class="nav glass">
   <a class="brandmark" href="#top" data-i18n-aria="aria.home" aria-label="Stacs – zum Seitenanfang">
-    <span class="mark-sym" aria-hidden="true"><i class="c3"></i><i class="c2"></i><i class="c1"></i><i class="ln"></i></span><span class="mark-word">Stacs</span>
+    <span class="mark-sym" aria-hidden="true"><svg class="logo-light" viewBox="148 178 728 644"><rect class="c3" x="245.5" y="178.25" width="533" height="182" rx="59.8" fill="#C7C7FA"/><rect class="c2" x="197.4" y="275.75" width="629.2" height="195" rx="67.6" fill="#9EA1FA"/><rect class="c1" x="148" y="387.55" width="728" height="434.2" rx="111.8" fill="#5B63F5"/><rect class="ln" x="259.8" y="654.05" width="196.3" height="42.9" rx="21.45" fill="#EDEDFC"/></svg><svg class="logo-dark" viewBox="148 178 728 644"><rect class="c3" x="245.5" y="178.25" width="533" height="182" rx="59.8" fill="#323466"/><rect class="c2" x="197.4" y="275.75" width="629.2" height="195" rx="67.6" fill="#5155A6"/><rect class="c1" x="148" y="387.55" width="728" height="434.2" rx="111.8" fill="#7C83FF"/><rect class="ln" x="259.8" y="654.05" width="196.3" height="42.9" rx="21.45" fill="#F5F5F7"/></svg></span><span class="mark-word">Stacs</span>
   </a>
   <nav class="navlinks" data-i18n-aria="aria.mainnav" aria-label="Hauptnavigation">
     <a href="#funktionen" data-i18n="nav.features">Funktionen</a>
@@ -358,7 +374,7 @@ h1,h2,h3{text-wrap:balance}
   <div class="tools">
     <button type="button" class="iconbtn langbtn" id="lang-btn" aria-label="Switch to English"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span id="lang-code">DE</span></button>
     <button type="button" class="iconbtn" id="theme-btn" aria-label="Dunkles Erscheinungsbild"><svg class="ic-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="ic-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
-    <a class="btn btn-primary" href="#laden" data-i18n="nav.get">Laden</a>
+    <a class="btn btn-primary" href="#laden" data-i18n="nav.get">Bald verfügbar</a>
   </div>
 </header>
 </div>
@@ -368,11 +384,12 @@ h1,h2,h3{text-wrap:balance}
 <div class="wrap story-grid">
   <div class="steps" id="steps">
     <article class="step is-active hero-in" data-step="0">
-      <p class="eyebrow" data-i18n="s0.eyebrow">Stacs für iPhone</p>
+      <p class="eyebrow" data-i18n="s0.eyebrow">Stacs für iPhone · Bald verfügbar</p>
       <h1 class="display" data-i18n="s0.title">Alles Wichtige. Sicher an einem Ort.</h1>
       <p class="lead" data-i18n="s0.body">Ausweise, Verträge, Versicherungen und andere Dokumente – übersichtlich als Kartenstapel auf deinem iPhone. Funktioniert offline, ohne Konto und ohne Tracking.</p>
       <div class="ctas">
-        <a class="btn btn-primary" href="#laden"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span data-i18n="cta.store">Im App Store laden</span></a>
+        <!-- Brevo-Anmeldeformular: DE/EN-Link wird per Sprache gesetzt (NOTIFY im Skript). -->
+        <a class="btn btn-primary js-notify" href="https://e5bba3fa.sibforms.com/serve/MUIFAEM5h24ho_tqaVOu3bQgTe63n6MKzNenMjv598CE-kOdM9DdDM36blrZJHV9L15P1_tpuy1YskqFQ7BePSGqT4OgpFtZ8AVH6qW1kIYHthbvvSEApoe4cSN5lycxmDAC6JxuV83OAv0CrXfRmG_zR4SS488RpI_SzRpFX0S2tVFkJPGOJf4htkBVp9_FSEERErPY0EEfpCAYJw==" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span data-i18n="cta.notify">Per E-Mail benachrichtigen</span></a>
         <a class="btn btn-ghost glass" href="#funktionen" data-i18n="cta.more">Mehr erfahren</a>
       </div>
     </article>
@@ -447,7 +464,7 @@ h1,h2,h3{text-wrap:balance}
         <div class="banner">
           <img class="logo-light" src="assets/stacs-icon-light.png" alt=""><img class="logo-dark" src="assets/stacs-icon-dark.png" alt="">
           <span style="min-width:0;flex:1">
-            <span style="display:flex;justify-content:space-between;font-size:11px;color:var(--app-fg2)"><span style="font-weight:600">STACS</span><span data-i18n="app.now">jetzt</span></span>
+            <span style="display:flex;justify-content:space-between;font-size:11px;color:var(--app-fg2)"><span style="font-weight:600">Stacs</span><span data-i18n="app.now">jetzt</span></span>
             <span style="display:block;font-size:13px;font-weight:600;color:var(--app-fg)" data-i18n="app.id">Personalausweis</span>
             <span style="display:block;font-size:12px;color:var(--app-fg)" data-i18n="app.expires">Läuft in 1 Monat ab</span>
           </span>
@@ -497,7 +514,7 @@ h1,h2,h3{text-wrap:balance}
     <div class="tile reveal"><span class="ico" style="background:#30B0C7"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V5.5A2.5 2.5 0 0 1 5.5 3H8M16 3h2.5A2.5 2.5 0 0 1 21 5.5V8M21 16v2.5a2.5 2.5 0 0 1-2.5 2.5H16M8 21H5.5A2.5 2.5 0 0 1 3 18.5V16"/><rect x="8" y="6.5" width="8" height="11" rx="1.5"/><path d="M10.3 10h3.4M10.3 13h3.4"/></svg></span><h3 data-i18n="t2.h">Scannen &amp; Auslesen</h3><p data-i18n="t2.p">Scannen, fotografieren oder aus Fotos und Dateien wählen – Stacs liest das Dokument aus und füllt die Karte für dich aus. Das spart Zeit und Tippfehler, sogar im Flugmodus. Mit Abo liest die KI aus, ohne Abo übernimmt die Texterkennung des iPhones.</p></div>
     <div class="tile reveal"><span class="ico" style="background:#FF9500"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5a6.2 6.2 0 0 0-6.2 6.2c0 5-2 7.2-2.5 7.8a.9.9 0 0 0 .7 1.5h16a.9.9 0 0 0 .7-1.5c-.5-.6-2.5-2.8-2.5-7.8A6.2 6.2 0 0 0 12 2.5z"/><path d="M9.3 19.3a2.8 2.8 0 0 0 5.4 0z"/></svg></span><h3><span data-i18n="t3.h">Erinnerungen</span><span class="abo"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M12 7.5v9M7.5 12h9" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg><span data-i18n="abo.tag">Abo</span></span></h3><p data-i18n="t3.p">Am Datum oder bis zu zwei Monate vorher erfährst du, wann Ausweis, Vertrag oder Versicherung ablaufen – und verlängerst oder kündigst ohne Stress.</p></div>
     <div class="tile reveal"><span class="ico" style="background:#32ADE6"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.5 7A2.5 2.5 0 0 1 5 4.5h4.1a2.5 2.5 0 0 1 1.8.8l1.5 1.7H19A2.5 2.5 0 0 1 21.5 9.5v8.5a2.5 2.5 0 0 1-2.5 2.5H5A2.5 2.5 0 0 1 2.5 18z"/></svg></span><h3 data-i18n="t4.h">Eigene Stapel</h3><p data-i18n="t4.p">Ordne Karten in eigene Stapel – vom Fitnessstudio bis zur Steuer – und markiere Wichtiges als Favorit. Alles liegt dort, wo du es erwartest.</p></div>
-    <div class="tile reveal"><span class="ico" style="background:#34C759"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="11" rx="2.6"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7" fill="none" stroke="currentColor" stroke-width="2.3"/></svg></span><h3 data-i18n="t5.h">Privatsphäre</h3><p data-i18n="t5.p">Ein Tipp aufs Schloss verdeckt alle Werte – so zeigst du deine Karten, ohne Nummern preiszugeben. Auf Wunsch verbirgt Stacs sie auch im App-Switcher.</p></div>
+    <div class="tile reveal"><span class="ico" style="background:#34C759"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="11" rx="2.6"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7" fill="none" stroke="currentColor" stroke-width="2.3"/></svg></span><h3 data-i18n="t5.h">Privatsphäre</h3><p data-i18n="t5.p">Ein Tipp aufs Schloss verdeckt alle Werte – so zeigst du deine Karten, ohne Nummern preiszugeben. Im App-Switcher verwischt Stacs den Bildschirm immer.</p></div>
     <div class="tile reveal"><span class="ico" style="background:#AF52DE"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 3.5l1.7 5 5 1.7-5 1.7-1.7 5-1.7-5-5-1.7 5-1.7z"/><path d="M18 13.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z"/><path d="M18.5 2.5l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6z"/></svg></span><h3><span data-i18n="t6.h">Künstliche Intelligenz</span><span class="abo"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M12 7.5v9M7.5 12h9" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg><span data-i18n="abo.tag">Abo</span></span></h3><p data-i18n="t6.p">Mit dem Abo liest Apple Intelligence deine Dokumente aus – offline auf dem iPhone. Oder du wählst ChatGPT, Gemini oder Claude mit deinem eigenen API-Schlüssel, nur mit deiner Erlaubnis.</p></div>
     <div class="tile reveal"><span class="ico" style="background:#5856D6"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 18v-6M9.5 14.5 12 12l2.5 2.5"/></svg></span><h3 data-i18n="t7.h">Senden &amp; PDF</h3><p data-i18n="t7.p">Sende eine Karte oder einen ganzen Stapel als Kopie an jemanden, der auch Stacs nutzt – oder als PDF, bei dem du Angaben und Dokumente auswählst. Auf Wunsch mit Passwort, verschlüsselt direkt auf deinem iPhone.</p></div>
     <div class="tile reveal"><span class="ico" style="background:#007AFF"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8v11M8 6.6l4-3.8 4 3.8"/><path d="M8.5 9.8H7A2 2 0 0 0 5 11.8v7.4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7.4a2 2 0 0 0-2-2h-1.5"/></svg></span><h3 data-i18n="t8.h">Sicherung &amp; Umzug</h3><p data-i18n="t8.p">Sichere alle Karten mit Fotos und Dokumenten in einer passwortgeschützten Datei und nimm sie auf ein neues iPhone mit – ganz ohne Konto.</p></div>
@@ -511,9 +528,9 @@ h1,h2,h3{text-wrap:balance}
 <div class="wrap">
   <p class="kicker reveal" data-i18n="pr.kicker">Preise</p>
   <h2 class="h2 reveal" data-i18n="pr.title">Kostenlos starten. Mit Abo alles.</h2>
-  <p class="sub reveal" data-i18n="pr.sub">Bis zu 10 Karten sind kostenlos – mit allem, was deine Daten schützt. Das Abo schaltet unbegrenzt viele Karten, das Auslesen mit KI und Erinnerungen frei.</p>
+  <p class="sub reveal" data-i18n="pr.sub">Bis zu 5 Karten sind kostenlos – mit allem, was deine Daten schützt. Das Abo schaltet unbegrenzt viele Karten, das Auslesen mit KI und Erinnerungen frei.</p>
   <div class="plans">
-    <div class="plan reveal"><h3 data-i18n="pr.free.h">Kostenlos</h3><p class="price" data-i18n="pr.free.price">0 €</p><p class="per" data-i18n="pr.free.per">dauerhaft</p><p class="note" data-i18n="pr.free.note">Ohne Abo, ohne Konto</p><ul><li><svg class="ck" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M7.5 12.3l3 3 6-6.3" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="pr.f.1">Bis zu 10 Karten</span></li><li><svg class="ck" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M7.5 12.3l3 3 6-6.3" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="pr.f.2">Auslesen mit der Texterkennung</span></li><li><svg class="ck" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M7.5 12.3l3 3 6-6.3" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="pr.f.3">Senden, PDF und Sicherung mit Passwort</span></li><li><svg class="ck" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M7.5 12.3l3 3 6-6.3" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="pr.f.4">Face ID und verdeckte Werte</span></li></ul></div>
+    <div class="plan reveal"><h3 data-i18n="pr.free.h">Kostenlos</h3><p class="price" data-i18n="pr.free.price">0 €</p><p class="per" data-i18n="pr.free.per">dauerhaft</p><p class="note" data-i18n="pr.free.note">Ohne Abo, ohne Konto</p><ul><li><svg class="ck" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M7.5 12.3l3 3 6-6.3" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="pr.f.1">Bis zu 5 Karten</span></li><li><svg class="ck" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M7.5 12.3l3 3 6-6.3" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="pr.f.2">Auslesen mit der Texterkennung</span></li><li><svg class="ck" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M7.5 12.3l3 3 6-6.3" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="pr.f.3">Senden, PDF und Sicherung mit Passwort</span></li><li><svg class="ck" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M7.5 12.3l3 3 6-6.3" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="pr.f.4">Face ID und verdeckte Werte</span></li></ul></div>
     <div class="plan reveal"><h3 data-i18n="pr.m.h">Monatlich</h3><p class="price" data-i18n="pr.m.price">3,49 €</p><p class="per" data-i18n="pr.m.per">pro Monat</p><p class="note" data-i18n="pr.m.note">Jederzeit kündbar</p><ul><li class="base"><svg class="ck" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M7.5 12.3l3 3 6-6.3" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="pr.p.0">Alles aus „Kostenlos“</span></li><li><svg class="ck" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M7.5 12.3l3 3 6-6.3" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="pr.p.1">Unbegrenzt viele Karten</span></li><li><svg class="ck" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M7.5 12.3l3 3 6-6.3" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="pr.p.2">Auslesen mit KI (Apple Intelligence oder Cloud-KI)</span></li><li><svg class="ck" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M7.5 12.3l3 3 6-6.3" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="pr.p.3">Erinnerungen vor Ablaufdaten</span></li></ul></div>
     <div class="plan hi reveal"><span class="badge" data-i18n="pr.y.badge">Spare 40 %</span><h3 data-i18n="pr.y.h">Jährlich</h3><p class="price" data-i18n="pr.y.price">24,99 €</p><p class="per" data-i18n="pr.y.per">pro Jahr · nur 2,08 € im Monat</p><p class="note" data-i18n="pr.y.trial">Erste Woche gratis</p><ul><li class="base"><svg class="ck" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M7.5 12.3l3 3 6-6.3" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="pr.p.0">Alles aus „Kostenlos“</span></li><li><svg class="ck" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M7.5 12.3l3 3 6-6.3" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="pr.p.1">Unbegrenzt viele Karten</span></li><li><svg class="ck" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M7.5 12.3l3 3 6-6.3" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="pr.p.2">Auslesen mit KI (Apple Intelligence oder Cloud-KI)</span></li><li><svg class="ck" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M7.5 12.3l3 3 6-6.3" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="pr.p.3">Erinnerungen vor Ablaufdaten</span></li></ul></div>
     <div class="plan reveal"><h3 data-i18n="pr.l.h">Für immer</h3><p class="price" data-i18n="pr.l.price">59,99 €</p><p class="per" data-i18n="pr.l.per">einmalig</p><p class="note" data-i18n="pr.l.note">Einmal zahlen, kein Abo</p><ul><li class="base"><svg class="ck" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M7.5 12.3l3 3 6-6.3" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="pr.p.0">Alles aus „Kostenlos“</span></li><li><svg class="ck" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M7.5 12.3l3 3 6-6.3" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="pr.p.1">Unbegrenzt viele Karten</span></li><li><svg class="ck" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M7.5 12.3l3 3 6-6.3" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="pr.p.2">Auslesen mit KI (Apple Intelligence oder Cloud-KI)</span></li><li><svg class="ck" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M7.5 12.3l3 3 6-6.3" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="pr.p.3">Erinnerungen vor Ablaufdaten</span></li></ul></div>
@@ -530,7 +547,7 @@ h1,h2,h3{text-wrap:balance}
   <div class="pillars">
     <div class="reveal"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg><h3 data-i18n="pl1.h">Nur auf deinem iPhone</h3><p data-i18n="pl1.p">Karten, Fotos und Dokumente liegen nur auf dem Gerät, verschlüsselt durch den Datenschutz von iOS. Gesichert wird über das iCloud-Backup deines iPhones – Stacs selbst sendet dabei nichts.</p></div>
     <div class="reveal"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><h3 data-i18n="pl2.h">Gesperrt mit Face ID</h3><p data-i18n="pl2.p">Oder Touch ID – und wenn das nicht klappt, dein iPhone-Code. iOS prüft dich, Stacs speichert keinen eigenen Code und sieht nie biometrische Daten.</p></div>
-    <div class="reveal"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg><h3 data-i18n="pl3.h">Kein Tracking</h3><p data-i18n="pl3.p">Keine Werbung, keine Analyse-Werkzeuge, keine eigenen Server. Wir sehen nie, was du einträgst.</p></div>
+    <div class="reveal"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg><h3 data-i18n="pl3.h">Kein Tracking</h3><p data-i18n="pl3.p">Keine Werbung, keine Analyse-Werkzeuge, keine eigenen Server. Ich sehe nie, was du einträgst.</p></div>
   </div>
   <div class="netmap reveal" id="online">
     <h3 data-i18n="nm.title">Was offline läuft – und was online geht.</h3>
@@ -565,10 +582,11 @@ h1,h2,h3{text-wrap:balance}
   <p class="kicker reveal" data-i18n="q.kicker">Fragen</p>
   <h2 class="h2 reveal" data-i18n="q.title">Gut zu wissen.</h2>
   <div class="faq reveal">
-    <details><summary><span data-i18n="q1.q">Was kostet Stacs?</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p data-i18n="q1.a">Bis zu 10 Karten sind kostenlos – mit Texterkennung, Senden, PDF, Sicherung und Face ID. Das Abo schaltet unbegrenzt viele Karten, das Auslesen mit KI und Erinnerungen frei: 3,49 € im Monat, 24,99 € im Jahr (die erste Woche gratis) oder einmalig 59,99 € für immer.</p></details>
-    <details><summary><span data-i18n="q9.q">Was passiert, wenn mein Abo endet?</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p data-i18n="q9.a">Nichts geht verloren: Alle Karten bleiben erhalten und lassen sich weiter öffnen, senden und sichern. Erinnerungen pausieren, und neue Karten legst du an, solange es insgesamt höchstens 10 sind. Schließt du wieder ein Abo ab, ist alles sofort wieder da.</p></details>
+    <details><summary><span data-i18n="q11.q">Wie erfahre ich, wenn Stacs erscheint?</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p><span data-i18n="q11.a">Tippe unten auf „Per E-Mail benachrichtigen“ und trag deine Adresse ein. Nach einem Klick in der Bestätigungsmail sage ich dir Bescheid, sobald Stacs im App Store ist, und bei wichtigen Neuigkeiten. Abmelden kannst du dich jederzeit über den Link in jeder Mail.</span> <a href="#laden" data-i18n="q11.link">Zum Anmelden</a></p></details>
+    <details><summary><span data-i18n="q1.q">Was kostet Stacs?</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p data-i18n="q1.a">Bis zu 5 Karten sind kostenlos – mit Texterkennung, Senden, PDF, Sicherung und Face ID. Das Abo schaltet unbegrenzt viele Karten, das Auslesen mit KI und Erinnerungen frei: 3,49 € im Monat, 24,99 € im Jahr (die erste Woche gratis) oder einmalig 59,99 € für immer. Auch empfangene Karten zählen zu den 5. Die Familienfreigabe gibt es in der ersten Version noch nicht.</p></details>
+    <details><summary><span data-i18n="q9.q">Was passiert, wenn mein Abo endet?</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p data-i18n="q9.a">Nichts geht verloren: Alle Karten bleiben erhalten und lassen sich weiter öffnen, senden und sichern. Erinnerungen pausieren, und neue Karten legst du an, solange es insgesamt höchstens 5 sind. Schließt du wieder ein Abo ab, ist alles sofort wieder da.</p></details>
     <details><summary><span data-i18n="q2.q">Brauche ich ein Konto?</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p data-i18n="q2.a">Nein. Stacs funktioniert ohne Anmeldung, ohne E-Mail-Adresse und ohne Internet. Ein Abo schließt du über deinen Apple-Account im App Store ab.</p></details>
-    <details><summary><span data-i18n="q3.q">Was passiert, wenn ich ein neues iPhone bekomme?</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p data-i18n="q3.a">Stacs ist Teil des iCloud-Backups deines iPhones. Stellst du das Backup auf dem neuen Gerät wieder her, sind alle Karten, Fotos und Dokumente wieder da. Alternativ erstellst du in den Einstellungen unter „Daten“ eine Sicherung mit Passwort und importierst sie auf dem neuen iPhone – immer vollständig, auch mit mehr als 10 Karten.</p></details>
+    <details><summary><span data-i18n="q3.q">Was passiert, wenn ich ein neues iPhone bekomme?</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p data-i18n="q3.a">Stacs ist Teil des iCloud-Backups deines iPhones. Stellst du das Backup auf dem neuen Gerät wieder her, sind alle Karten, Fotos und Dokumente wieder da. Alternativ erstellst du in den Einstellungen unter „Daten“ eine Sicherung mit Passwort und importierst sie auf dem neuen iPhone – immer vollständig, auch mit mehr als 5 Karten.</p></details>
     <details><summary><span data-i18n="q8.q">Kann ich Karten an andere senden?</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p data-i18n="q8.a">Ja. Du sendest eine Karte oder einen ganzen Stapel als Kopie – wer Stacs hat, übernimmt sie in die eigene App. Oder als PDF, bei dem du die Angaben und Dokumente auswählst. Beides geht auf Wunsch mit Passwort und über das Teilen-Fenster von iOS, auch ohne Abo.</p></details>
     <details><summary><span data-i18n="q4.q">Welche KI steckt in Stacs?</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p data-i18n="q4.a">Mit dem Abo liest Apple Intelligence neue Karten aus – offline, direkt auf deinem iPhone. Alternativ wählst du in den Einstellungen unter „KI-Assistent“ ChatGPT, Gemini oder Claude mit deinem eigenen API-Schlüssel; vor der ersten Übertragung fragt Stacs um Erlaubnis. Ohne Abo übernimmt die Texterkennung des iPhones, ebenfalls offline.</p></details>
     <details><summary><span data-i18n="q7.q">Funktioniert Stacs ohne Internet?</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p><span data-i18n="q7.a">Ja. Karten, Suche, Erinnerungen, Face ID, PDF, Sicherung und das Auslesen mit Apple Intelligence oder der Texterkennung laufen komplett offline. Internet braucht Stacs nur für eine Cloud-KI, wenn du sie einschaltest.</span> <a href="#online" data-i18n="q7.link">Übersicht ansehen</a></p></details>
@@ -581,10 +599,11 @@ h1,h2,h3{text-wrap:balance}
 <section class="download" id="laden">
 <div class="wrap">
   <img class="app-icon logo-light" src="assets/stacs-icon-light.png" data-i18n-alt="alt.icon" alt="Stacs App-Symbol"><img class="app-icon logo-dark" src="assets/stacs-icon-dark.png" data-i18n-alt="alt.icon" alt="Stacs App-Symbol">
-  <h2 class="h2 reveal" style="margin-top:34px" data-i18n="d.title">Alles Wichtige. Immer dabei.</h2>
-  <p class="sub reveal" data-i18n="d.sub">Stacs für iPhone. Offline, privat und ohne Konto.</p>
-  <div class="ctas reveal"><a class="btn btn-primary" href="#laden" data-i18n="cta.store">Im App Store laden</a></div>
-  <p class="fine"><span class="ph">[APP-STORE-LINK]</span> · <span data-i18n="d.req">Benötigt iOS 26 oder neuer</span></p>
+  <h2 class="h2 reveal" style="margin-top:34px" data-i18n="d.soon.title">Bald verfügbar.</h2>
+  <p class="sub reveal" data-i18n="d.soon.sub">Stacs kommt bald in den App Store. Trag dich ein, und ich sage dir Bescheid, sobald es so weit ist.</p>
+  <!-- Coming Soon: zum Start App-Store-Button (cta.store) und d.title/d.sub einsetzen. -->
+  <div class="ctas reveal"><!-- Brevo-Anmeldeformular: DE/EN-Link wird per Sprache gesetzt (NOTIFY im Skript). --><a class="btn btn-primary js-notify" href="https://e5bba3fa.sibforms.com/serve/MUIFAEM5h24ho_tqaVOu3bQgTe63n6MKzNenMjv598CE-kOdM9DdDM36blrZJHV9L15P1_tpuy1YskqFQ7BePSGqT4OgpFtZ8AVH6qW1kIYHthbvvSEApoe4cSN5lycxmDAC6JxuV83OAv0CrXfRmG_zR4SS488RpI_SzRpFX0S2tVFkJPGOJf4htkBVp9_FSEERErPY0EEfpCAYJw==" target="_blank" rel="noopener" data-i18n="cta.notify">Per E-Mail benachrichtigen</a><a class="btn btn-ghost glass" href="https://www.instagram.com/stacs.app/" rel="noopener" data-i18n="cta.follow">@stacs.app folgen</a></div>
+  <p class="fine" data-i18n="d.req">Benötigt iOS 26 oder neuer</p>
 </div>
 </section>
 </main>
@@ -593,14 +612,15 @@ h1,h2,h3{text-wrap:balance}
 <div class="wrap">
   <div class="fcols">
     <div>
-      <a class="brandmark" href="#top"><span class="mark-sym" aria-hidden="true"><i class="c3"></i><i class="c2"></i><i class="c1"></i><i class="ln"></i></span><span class="mark-word">Stacs</span></a>
+      <a class="brandmark" href="#top"><span class="mark-sym" aria-hidden="true"><svg class="logo-light" viewBox="148 178 728 644"><rect class="c3" x="245.5" y="178.25" width="533" height="182" rx="59.8" fill="#C7C7FA"/><rect class="c2" x="197.4" y="275.75" width="629.2" height="195" rx="67.6" fill="#9EA1FA"/><rect class="c1" x="148" y="387.55" width="728" height="434.2" rx="111.8" fill="#5B63F5"/><rect class="ln" x="259.8" y="654.05" width="196.3" height="42.9" rx="21.45" fill="#EDEDFC"/></svg><svg class="logo-dark" viewBox="148 178 728 644"><rect class="c3" x="245.5" y="178.25" width="533" height="182" rx="59.8" fill="#323466"/><rect class="c2" x="197.4" y="275.75" width="629.2" height="195" rx="67.6" fill="#5155A6"/><rect class="c1" x="148" y="387.55" width="728" height="434.2" rx="111.8" fill="#7C83FF"/><rect class="ln" x="259.8" y="654.05" width="196.3" height="42.9" rx="21.45" fill="#F5F5F7"/></svg></span><span class="mark-word">Stacs</span></a>
       <p style="margin:14px 0 0;line-height:1.6;max-width:280px" data-i18n="ft.claim">Dein Kartenstapel für Ausweise, Verträge, Versicherungen und Dokumente.</p>
+      <div class="socrow"><a href="https://www.instagram.com/stacs.app/" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.15" fill="currentColor" stroke="none"/></svg></a></div>
     </div>
     <div><h4 data-i18n="ft.product">Produkt</h4><ul><li><a href="#funktionen" data-i18n="nav.features">Funktionen</a></li><li><a href="#preise" data-i18n="nav.pricing">Preise</a></li><li><a href="#datenschutz" data-i18n="nav.privacy">Datenschutz</a></li><li><a href="#fragen" data-i18n="nav.faq">Fragen</a></li></ul></div>
-    <div><h4>Support</h4><ul><li><span data-i18n="ft.mail">E-Mail:</span> <span class="ph">[SUPPORT-E-MAIL]</span></li><li><a href="#fragen" data-i18n="ft.help">Hilfe</a></li></ul></div>
+    <div><h4>Support</h4><ul><li><span data-i18n="ft.mail">E-Mail:</span> <a href="mailto:hallo@stacs.app">hallo@stacs.app</a></li><li><a href="#fragen" data-i18n="ft.help">Hilfe</a></li></ul></div>
     <div><h4 data-i18n="ft.legal">Rechtliches</h4><ul><li><a href="rechtliches.html#impressum" data-i18n="ft.imprint">Impressum</a></li><li><a href="rechtliches.html#datenschutzerklaerung" data-i18n="ft.privacy">Datenschutzerklärung</a></li><li><a href="rechtliches.html#nutzungsbedingungen" data-i18n="ft.terms">Nutzungsbedingungen</a></li></ul></div>
   </div>
-  <div class="fbottom"><span>© 2026 <span class="ph">[DEIN NAME]</span></span><span data-i18n="ft.tm">Apple, iPhone und Face ID sind Marken der Apple Inc.</span></div>
+  <div class="fbottom"><span>© 2026 Ben Turlach</span><span data-i18n="ft.tm">Apple, iPhone und Face ID sind Marken der Apple Inc.</span></div>
 </div>
 </footer>
 
@@ -611,13 +631,13 @@ h1,h2,h3{text-wrap:balance}
 
   // ---------- Sprache ----------
   var EN = {
-    'nav.features':'Features','nav.privacy':'Privacy','nav.faq':'FAQ','nav.support':'Support','nav.get':'Get','nav.pricing':'Pricing',
+    'nav.features':'Features','nav.privacy':'Privacy','nav.faq':'FAQ','nav.support':'Support','nav.get':'Coming Soon','nav.pricing':'Pricing',
     'aria.home':'Stacs – back to top','aria.mainnav':'Main navigation','aria.lang':'Language','aria.theme':'Appearance','aria.light':'Light','aria.dark':'Dark','aria.story':'Introducing Stacs','aria.chapters':'Chapters',
-    's0.eyebrow':'Stacs for iPhone','s0.title':'Everything important. Safe in one place.','s0.body':'IDs, contracts, insurance and other documents – neatly stacked as cards on your iPhone. Works offline, with no account and no tracking.',
-    'cta.store':'Download on the App Store','cta.more':'Learn more',
+    's0.eyebrow':'Stacs for iPhone · Coming Soon','s0.title':'Everything important. Safe in one place.','s0.body':'IDs, contracts, insurance and other documents – neatly stacked as cards on your iPhone. Works offline, with no account and no tracking.',
+    'cta.store':'Download on the App Store','cta.follow':'Follow @stacs.app','cta.notify':'Notify me by email','cta.more':'Learn more',
     's1.eyebrow':'Scan & read','s1.title':'Snap it instead of typing it.','s1.body':'Scan a document, take a photo or pick a picture or file. Stacs recognizes the title, stack and numbers and creates the card – right on your iPhone, without internet. With a subscription, Apple Intelligence reads it – or ChatGPT, Gemini or Claude if you prefer.',
     's2.eyebrow':'Reminders','s2.title':'Never miss an expiry date again.','s2.body':'With a subscription, Stacs reminds you on the expiry date or up to two months ahead – for your ID, your phone contract or your insurance.',
-    's3.eyebrow':'Privacy','s3.title':'Your data stays with you.','s3.body':'No account, no servers of our own, no tracking. Locked with Face ID. Only what you choose to send leaves your iPhone.',
+    's3.eyebrow':'Privacy','s3.title':'Your data stays with you.','s3.body':'No account, no servers of my own, no tracking. Locked with Face ID. Only what you choose to send leaves your iPhone.',
     'app.wallet':'My Wallet','app.all':'All','app.ids':'IDs','app.contracts':'Contracts','app.phone':'Phone contract','app.health':'Health','app.hcard':'Health insurance card','app.until1':'until 11/2029','app.idcat':'ID documents','app.id':'ID card','app.until2':'until 04/2032','app.search':'Search','app.searchfield':'Search cards','app.fav':'Favorites','app.k.idno':'ID number','app.k.exp':'Expiry date',
     'app.found':'3 details found','app.k.title':'Title','app.liability':'Liability','app.k.insurer':'Insurer','app.k.number':'Number',
     'app.now':'now','app.expires':'Expires in 1 month','app.onday':'On the expiry date','app.month':'1 month before',
@@ -628,14 +648,14 @@ h1,h2,h3{text-wrap:balance}
     't2.h':'Scan & read','t2.p':'Scan, take a photo or pick from Photos and Files – Stacs reads the document and fills in the card for you. Saves time and typos, even in airplane mode. With a subscription, AI reads it; without one, your iPhone’s text recognition takes over.',
     't3.h':'Reminders','t3.p':'On the date or up to two months ahead, you find out when your ID, contract or insurance expires – so you can renew or cancel without stress.',
     't4.h':'Custom stacks','t4.p':'Sort cards into your own stacks – from the gym to your taxes – and mark the important ones as favorites. Everything is where you expect it.',
-    't5.h':'Privacy','t5.p':'One tap on the lock hides all values – so you can show your cards without revealing any numbers. If you like, Stacs hides them in the App Switcher too.',
+    't5.h':'Privacy','t5.p':'One tap on the lock hides all values – so you can show your cards without revealing any numbers. In the App Switcher, Stacs always blurs the screen.',
     't6.h':'Artificial intelligence','t6.p':'With a subscription, Apple Intelligence reads your documents – offline on your iPhone. Or choose ChatGPT, Gemini or Claude with your own API key, only with your permission.',
     't7.h':'Sending & PDF','t7.p':'Send a card or a whole stack as a copy to someone who also uses Stacs – or as a PDF where you pick the details and documents. With a password if you like, encrypted right on your iPhone.',
     't8.h':'Backup & moving','t8.p':'Back up all cards with photos and documents in a password-protected file and take them to a new iPhone – no account needed.',
     't9.h':'Documents on the card','t9.p':'Attach photos, scans and PDFs right to the card. One tap opens the preview, and you can send single documents as a PDF too – with a password if you like.',
     'abo.tag':'Subscription','f.legend':'Included with a subscription – and with the Lifetime purchase.','f.legend.link':'See pricing',
-    'pr.kicker':'Pricing','pr.title':'Start free. Get everything with a subscription.','pr.sub':'Up to 10 cards are free – with everything that protects your data. The subscription unlocks unlimited cards, AI reading and reminders.',
-    'pr.free.h':'Free','pr.free.price':'€0','pr.free.per':'always','pr.free.note':'No subscription, no account','pr.f.1':'Up to 10 cards','pr.f.2':'Reading with text recognition','pr.f.3':'Sending, PDF and backup with a password','pr.f.4':'Face ID and hidden values',
+    'pr.kicker':'Pricing','pr.title':'Start free. Get everything with a subscription.','pr.sub':'Up to 5 cards are free – with everything that protects your data. The subscription unlocks unlimited cards, AI reading and reminders.',
+    'pr.free.h':'Free','pr.free.price':'€0','pr.free.per':'always','pr.free.note':'No subscription, no account','pr.f.1':'Up to 5 cards','pr.f.2':'Reading with text recognition','pr.f.3':'Sending, PDF and backup with a password','pr.f.4':'Face ID and hidden values',
     'pr.p.0':'Everything in Free','pr.p.1':'Unlimited cards','pr.p.2':'AI reading (Apple Intelligence or cloud AI)','pr.p.3':'Reminders before expiry dates',
     'pr.m.h':'Monthly','pr.m.price':'€3.49','pr.m.per':'per month','pr.m.note':'Cancel any time',
     'pr.y.badge':'Save 40%','pr.y.h':'Yearly','pr.y.price':'€24.99','pr.y.per':'per year · just €2.08 a month','pr.y.trial':'First week free',
@@ -644,19 +664,20 @@ h1,h2,h3{text-wrap:balance}
     'p.kicker':'Privacy','p.big':'Stacs collects no data.','p.sub':'Your documents belong to you. That’s why there’s no account, no ads and nothing reading along in the background.',
     'pl1.h':'Only on your iPhone','pl1.p':'Cards, photos and documents are stored only on the device, encrypted by iOS data protection, and backed up with your iPhone’s iCloud Backup – Stacs itself sends nothing.',
     'pl2.h':'Locked with Face ID','pl2.p':'Or Touch ID – and if that doesn’t work, your iPhone passcode. iOS checks it’s you; Stacs stores no code of its own and never sees biometric data.',
-    'pl3.h':'No tracking','pl3.p':'No ads, no analytics tools, no servers of our own. We never see what you enter.',
+    'pl3.h':'No tracking','pl3.p':'No ads, no analytics tools, no servers of my own. I never see what you enter.',
     'q.kicker':'FAQ','q.title':'Good to know.',
     'nm.title':'What works offline – and what goes online.','nm.sub':'Stacs doesn’t need the internet. Apple Intelligence reads your documents right on your iPhone. Only ChatGPT, Gemini and Claude work online – and only if you choose them yourself.','nm.off.h':'Always offline, only on your iPhone','nm.off.1':'Cards, photos, documents, stacks and notes','nm.off.2':'Search, favorites and reminders','nm.off.3':'Reading with Apple Intelligence or your iPhone’s text recognition','nm.off.4':'Face ID lock and hidden values','nm.off.5':'Creating copies, PDFs and backups and encrypting them with a password – you choose where they go in the iOS share sheet','nm.off.6':'Copied values disappear from the clipboard after two minutes','nm.on.h':'Online, only if you turn it on','nm.ai.h':'Cloud AI for reading','nm.ai.p':'If you choose ChatGPT, Gemini or Claude, the image of the document is sent with your own API key to the provider you chose. Stacs asks for permission first. Without a cloud AI, reading stays on your iPhone.','nm.store.p':'Subscriptions and purchases go through Apple’s App Store. Stacs only learns whether a plan is active – no payment data and nothing about you.',
-    'q1.q':'How much does Stacs cost?','q1.a':'Up to 10 cards are free – with text recognition, sending, PDF, backup and Face ID. The subscription unlocks unlimited cards, AI reading and reminders: €3.49 a month, €24.99 a year (first week free) or a one-time €59.99 for lifetime access.',
-    'q9.q':'What happens when my subscription ends?','q9.a':'Nothing is lost: all cards stay and can still be opened, sent and backed up. Reminders pause, and you can add new cards as long as there are no more than 10 in total. Subscribe again and everything is back right away.',
+    'q1.q':'How much does Stacs cost?','q1.a':'Up to 5 cards are free – with text recognition, sending, PDF, backup and Face ID. The subscription unlocks unlimited cards, AI reading and reminders: €3.49 a month, €24.99 a year (first week free) or a one-time €59.99 for lifetime access. Cards you receive count towards the 5 as well. Family Sharing isn’t available in the first version yet.',
+    'q9.q':'What happens when my subscription ends?','q9.a':'Nothing is lost: all cards stay and can still be opened, sent and backed up. Reminders pause, and you can add new cards as long as there are no more than 5 in total. Subscribe again and everything is back right away.',
     'q2.q':'Do I need an account?','q2.a':'No. Stacs works without signing up, without an email address and without internet. You take out a subscription with your Apple Account in the App Store.',
-    'q3.q':'What happens when I get a new iPhone?','q3.a':'Stacs is part of your iPhone’s iCloud Backup. Restore the backup on your new device and all cards, photos and documents are back. Alternatively, create a password-protected backup under “Data” in Settings and import it on the new iPhone – always complete, even with more than 10 cards.',
+    'q3.q':'What happens when I get a new iPhone?','q3.a':'Stacs is part of your iPhone’s iCloud Backup. Restore the backup on your new device and all cards, photos and documents are back. Alternatively, create a password-protected backup under “Data” in Settings and import it on the new iPhone – always complete, even with more than 5 cards.',
     'q8.q':'Can I send cards to others?','q8.a':'Yes. Send a card or a whole stack as a copy – anyone with Stacs can add it to their app. Or as a PDF where you pick the details and documents. Both work with a password if you like, via the iOS share sheet, even without a subscription.',
     'q4.q':'Which AI is built into Stacs?','q4.a':'With a subscription, Apple Intelligence reads new cards – offline, right on your iPhone. Alternatively, choose ChatGPT, Gemini or Claude under “AI Assistant” in Settings with your own API key; Stacs asks for permission before the first upload. Without a subscription, your iPhone’s text recognition does the job, also offline.',
     'q7.q':'Does Stacs work without internet?','q7.a':'Yes. Cards, search, reminders, Face ID, PDF, backup and reading with Apple Intelligence or text recognition all work fully offline. Stacs only needs the internet for a cloud AI, if you turn it on.','q7.link':'See overview',
     'q5.q':'Which devices does Stacs run on?','q5.a':'On iPhone with iOS 26 or later, including iPhone Duo. AI scanning with Apple Intelligence needs a supported device; text recognition without AI works everywhere.',
+    'q11.q':'How will I know when Stacs is released?','q11.a':'Tap “Notify me by email” below and enter your address. After one click in the confirmation email, I’ll let you know as soon as Stacs is on the App Store, and when there’s important news. You can unsubscribe at any time using the link in every email.','q11.link':'Sign up',
     'q6.q':'Which languages does Stacs support?','q6.a':'English and German. The language follows your iPhone and can be changed in the app.',
-    'alt.icon':'Stacs app icon','d.title':'Everything important. Always with you.','d.sub':'Stacs for iPhone. Offline, private and no account.','d.req':'Requires iOS 26 or later',
+    'alt.icon':'Stacs app icon','d.title':'Everything important. Always with you.','d.sub':'Stacs for iPhone. Offline, private and no account.','d.req':'Requires iOS 26 or later','d.soon.title':'Coming Soon.','d.soon.sub':'Stacs is coming to the App Store soon. Sign up and I’ll let you know as soon as it’s ready.',
     'ft.claim':'Your card stack for IDs, contracts, insurance and documents.','ft.product':'Product','ft.mail':'Email:','ft.help':'Help','ft.legal':'Legal','ft.imprint':'Imprint','ft.privacy':'Privacy policy','ft.terms':'Terms of use','ft.tm':'Apple, iPhone and Face ID are trademarks of Apple Inc.',
     'meta.title':'Stacs – Everything important in one place','meta.desc':'Stacs – IDs, contracts, insurance and cards safe in one place. Offline, private, no account.'
   };
@@ -692,6 +713,7 @@ h1,h2,h3{text-wrap:balance}
   textEls.forEach(function(el){ el._de = el.textContent; });
   ariaEls.forEach(function(el){ el._de = el.getAttribute('aria-label'); });
   altEls.forEach(function(el){ el._de = el.getAttribute('alt'); });
+  var NOTIFY = { de: 'https://e5bba3fa.sibforms.com/serve/MUIFAEM5h24ho_tqaVOu3bQgTe63n6MKzNenMjv598CE-kOdM9DdDM36blrZJHV9L15P1_tpuy1YskqFQ7BePSGqT4OgpFtZ8AVH6qW1kIYHthbvvSEApoe4cSN5lycxmDAC6JxuV83OAv0CrXfRmG_zR4SS488RpI_SzRpFX0S2tVFkJPGOJf4htkBVp9_FSEERErPY0EEfpCAYJw==', en: 'https://e5bba3fa.sibforms.com/serve/MUIFAAsAZYPow3zKdb65aQZ26rTtIzkXuPm8KL90osCLc97LjWLsTGDHf6gOY25fKrvck5QUeJrjlV_DCFSkRetw1nRrFvvwnYtK0Xbpp1ophpGRlwzj_k8BNwQs5_XrPj-DGvcA_MnMacjh2lXdQc7uzOSmPFB9zRnQJuc_VZ6i0r1H6MmXnIjeKeWbPDjXvHkPPkvwLbff3Hbb2g==' };
   var metaDesc = document.querySelector('meta[name="description"]');
   var deTitle = 'Stacs – Alles Wichtige an einem Ort', deDesc = metaDesc ? metaDesc.getAttribute('content') : '';
   var lang = 'de';
@@ -705,6 +727,7 @@ h1,h2,h3{text-wrap:balance}
     altEls.forEach(function(el){ var k = el.getAttribute('data-i18n-alt'); el.setAttribute('alt', l === 'en' && EN[k] ? EN[k] : el._de); });
     document.title = l === 'en' ? EN['meta.title'] : deTitle;
     if (metaDesc) metaDesc.setAttribute('content', l === 'en' ? EN['meta.desc'] : deDesc);
+    Array.prototype.forEach.call(document.querySelectorAll('.js-notify'), function(a){ a.href = NOTIFY[l] || NOTIFY.de; });
     langCode.textContent = l === 'en' ? 'EN' : 'DE';
     langBtn.setAttribute('aria-label', l === 'en' ? 'Auf Deutsch umschalten' : 'Switch to English');
     langBtn.setAttribute('lang', l === 'en' ? 'de' : 'en');
