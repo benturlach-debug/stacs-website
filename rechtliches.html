@@ -276,6 +276,8 @@ p{font-size:16px;line-height:1.65;color:var(--fg2);margin:0 0 12px}
   sync();
   var start = 'de';
   try { var sl = localStorage.getItem('stacs-lang'); if (sl === 'de' || sl === 'en') start = sl; else if (!/^de\b/i.test(navigator.language || 'de')) start = 'en'; } catch(e){}
+  // Sprache aus dem Link (z. B. aus der App: ?lang=en#datenschutzerklaerung) hat Vorrang
+  try { var ql = new URLSearchParams(location.search).get('lang'); if (ql === 'de' || ql === 'en') start = ql; } catch(e){}
   langBtn.addEventListener('click', function(){ setLang(root.getAttribute('lang') === 'en' ? 'de' : 'en'); spin(langBtn); });
   setLang(start);
 })();
