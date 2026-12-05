@@ -840,6 +840,8 @@ h1,h2,h3{text-wrap:balance}
 
   var startLang = 'de';
   try { var savedL = localStorage.getItem('stacs-lang'); if (savedL === 'de' || savedL === 'en') startLang = savedL; else if (!/^de\b/i.test(navigator.language || 'de')) startLang = 'en'; } catch(e){}
+  // Sprache aus dem Link (z. B. aus der App: ?lang=en#fragen) hat Vorrang
+  try { var qL = new URLSearchParams(location.search).get('lang'); if (qL === 'de' || qL === 'en') startLang = qL; } catch(e){}
   langBtn.addEventListener('click', function(){ setLang(lang === 'en' ? 'de' : 'en', true); spin(langBtn); });
   setLang(startLang, false);
   pick();
