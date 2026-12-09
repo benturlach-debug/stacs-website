@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stacs Barrierefreiheit</title>
+<meta name="description" content="Welche Bedienungshilfen von iOS die App Stacs unterstützt – VoiceOver, Sprachsteuerung, größerer Text und mehr.">
+<meta name="theme-color" content="#f6f5f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e0f19" media="(prefers-color-scheme: dark)">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-title" content="Stacs">
+<link rel="canonical" href="https://stacs.app/barrierefreiheit.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Stacs">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="Stacs Barrierefreiheit">
+<meta property="og:description" content="Welche Bedienungshilfen von iOS die App Stacs unterstützt – VoiceOver, Sprachsteuerung, größerer Text und mehr.">
+<meta property="og:url" content="https://stacs.app/barrierefreiheit.html">
+<meta property="og:image" content="https://stacs.app/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Stacs – Logo und „Alles Wichtige. Sicher an einem Ort.“">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="icon" type="image/png" href="assets/stacs-icon-light.png">
+<link rel="apple-touch-icon" href="assets/stacs-icon-light.png">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<style>
+:root{
+  --brand:#5B63F5; --brand-ink:#4950E0; --bg:#f6f5f9; --wash-a:#F4F7FD; --wash-b:#FBF4EF; --wash-c:#F6F2FB; --blob-a:rgba(91,99,245,.16); --blob-b:rgba(255,158,109,.18); --veil:rgba(246,246,251,.82); --veil-0:rgba(246,246,251,0); --fg:#1d1d1f; --fg2:#6e6e73; --line:rgba(20,20,40,.09);
+  --glass:rgba(255,255,255,.66); --glass-strong:rgba(255,255,255,.88); --glass-edge:rgba(255,255,255,.9); --shade:rgba(20,20,60,.10);
+  --show-light:block; --show-dark:none; color-scheme:light;
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,system-ui,sans-serif; --ease:cubic-bezier(.2,.8,.2,1);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --brand:#7C83FF; --brand-ink:#A3A8FF; --bg:#0e0f19; --wash-a:#0A0C14; --wash-b:#11131F; --wash-c:#171426; --blob-a:rgba(129,140,255,.22); --blob-b:rgba(255,143,107,.16); --veil:rgba(14,15,25,.82); --veil-0:rgba(14,15,25,0); --fg:#f5f5f7; --fg2:#a1a1a6; --line:rgba(255,255,255,.1);
+  --glass:rgba(28,28,32,.6); --glass-strong:rgba(48,48,54,.85); --glass-edge:rgba(255,255,255,.12); --shade:rgba(0,0,0,.55);
+  --show-light:none; --show-dark:block; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --brand:#7C83FF; --brand-ink:#A3A8FF; --bg:#0e0f19; --wash-a:#0A0C14; --wash-b:#11131F; --wash-c:#171426; --blob-a:rgba(129,140,255,.22); --blob-b:rgba(255,143,107,.16); --veil:rgba(14,15,25,.82); --veil-0:rgba(14,15,25,0); --fg:#f5f5f7; --fg2:#a1a1a6; --line:rgba(255,255,255,.1);
+  --glass:rgba(28,28,32,.6); --glass-strong:rgba(48,48,54,.85); --glass-edge:rgba(255,255,255,.12); --shade:rgba(0,0,0,.55);
+  --show-light:none; --show-dark:block; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+/* iOS & iPadOS: keine Schriftvergrößerung im Querformat, kein grauer Tipp-Blitz,
+   Hover-Effekte nur mit Maus/Trackpad, größere Tippflächen bei Touch */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+a,button,summary{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+@media (pointer:coarse){.iconbtn{height:44px;min-width:44px}.chapters button{min-height:44px}}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);-webkit-font-smoothing:antialiased;transition:background .4s,color .4s}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
+a{color:var(--brand-ink);text-decoration:none} a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--brand);outline-offset:3px;border-radius:12px}
+.logo-light{display:var(--show-light)} .logo-dark{display:var(--show-dark)}
+.glass{background:var(--glass);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border:1px solid var(--glass-edge);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 10px 30px var(--shade)}
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;padding-top:12px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.nav{max-width:1120px;margin:0 auto;border-radius:999px;display:flex;align-items:center;gap:16px;padding:7px 7px 7px 16px}
+.brandmark{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;color:var(--fg);justify-self:start}
+.brandmark:hover{text-decoration:none}
+.back{margin-left:8px;font-size:14px;font-weight:600;padding:12px 14px;border-radius:999px;color:var(--fg)}
+@media (hover:hover){.back:hover{background:var(--line);text-decoration:none}}
+.tools{display:flex;align-items:center;gap:8px;margin-left:auto}
+.doc{max-width:760px;margin:0 auto;padding-block:88px 110px;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px));animation:rise .8s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+h1{font-size:clamp(40px,5vw,62px);letter-spacing:-.035em;line-height:1.04;margin:0 0 14px;text-wrap:balance}
+.intro{font-size:19px;line-height:1.55;color:var(--fg2);margin:0}
+.toc{display:flex;gap:8px;flex-wrap:wrap;margin-top:28px}
+.toc a{font-size:14px;font-weight:600;padding:12px 16px;border-radius:999px;background:var(--line);color:var(--fg)}
+@media (hover:hover){.toc a:hover{text-decoration:none;background:var(--glass-strong)}}
+h2{font-size:30px;letter-spacing:-.02em;margin:84px 0 8px;scroll-margin-top:100px}
+h3{font-size:18px;margin:30px 0 6px}
+p{font-size:16px;line-height:1.65;color:var(--fg2);margin:0 0 12px}
+.ph{color:var(--brand-ink);font-weight:600}
+.note{margin-top:40px;padding:18px 20px;border-radius:18px;border:1px dashed var(--line);font-size:14px}
+.foot{border-top:1px solid var(--line);padding:30px 24px 40px;text-align:center;font-size:13px;color:var(--fg2)}
+@media (max-width:640px){.back{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition-duration:.01s!important}}
+.iconbtn{appearance:none;border:0;cursor:pointer;height:40px;min-width:40px;padding:0 10px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--line);color:var(--fg);font:600 13px/1 var(--font);transition:background .25s,transform .2s var(--ease)}
+@media (hover:hover){.iconbtn:hover{background:var(--glass-strong)}}
+.iconbtn:active{transform:scale(.92)}
+.iconbtn .ic-moon{display:var(--show-light)} .iconbtn .ic-sun{display:var(--show-dark)}
+.iconbtn.spin svg{animation:spin .5s var(--ease)}
+@keyframes spin{from{transform:rotate(-90deg) scale(.6);opacity:0}to{transform:none;opacity:1}}
+.langbtn.spin span{animation:spin .5s var(--ease)}
+/* Wortmarke R1: Stapel-Symbol (feste Farben wie im App-Symbol) + Schriftzug Baloo 2 */
+.brandmark{gap:7.5px}
+.mark-sym{display:block;width:26.25px;height:23.2px;flex:none}
+.mark-sym svg{width:100%;height:100%;overflow:visible}
+.mark-sym rect{transform-box:view-box}
+.mark-word{font-family:'Baloo 2',var(--font);font-weight:800;font-size:25px;line-height:1;letter-spacing:-.03em;padding-top:.1em}
+/* Feiner Verlauf wie in der App: diagonaler Grundton + zwei weiche Farbflecken */
+.wash{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(38rem 38rem at 88% 4%,var(--blob-a),transparent 70%),radial-gradient(34rem 34rem at 6% 96%,var(--blob-b),transparent 70%),linear-gradient(135deg,var(--wash-a),var(--wash-b) 55%,var(--wash-c));transition:opacity .4s}
+.feat{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+.feat li{display:flex;gap:16px;align-items:flex-start;padding:18px 20px;border-radius:22px}
+.feat .ic{flex:none;width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:var(--brand);color:#fff}
+.feat .ic svg{width:22px;height:22px}
+.feat h3{margin:0 0 4px;font-size:17px;color:var(--fg)}
+.feat p{margin:0;font-size:15px}
+.asof{margin-top:56px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wash" aria-hidden="true"></div>
+<div class="topbar">
+<header class="nav glass">
+  <a class="brandmark" href="index.html"><span class="mark-sym" aria-hidden="true"><svg class="logo-light" viewBox="148 178 728 644"><rect class="c3" x="245.5" y="178.25" width="533" height="182" rx="59.8" fill="#C7C7FA"/><rect class="c2" x="197.4" y="275.75" width="629.2" height="195" rx="67.6" fill="#9EA1FA"/><rect class="c1" x="148" y="387.55" width="728" height="434.2" rx="111.8" fill="#5B63F5"/><rect class="ln" x="259.8" y="654.05" width="196.3" height="42.9" rx="21.45" fill="#EDEDFC"/></svg><svg class="logo-dark" viewBox="148 178 728 644"><rect class="c3" x="245.5" y="178.25" width="533" height="182" rx="59.8" fill="#323466"/><rect class="c2" x="197.4" y="275.75" width="629.2" height="195" rx="67.6" fill="#5155A6"/><rect class="c1" x="148" y="387.55" width="728" height="434.2" rx="111.8" fill="#7C83FF"/><rect class="ln" x="259.8" y="654.05" width="196.3" height="42.9" rx="21.45" fill="#F5F5F7"/></svg></span><span class="mark-word">Stacs</span></a>
+  <a class="back" href="index.html" data-i18n="back">Zur Startseite</a>
+  <div class="tools">
+    <button type="button" class="iconbtn langbtn" id="lang-btn" aria-label="Switch to English"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span id="lang-code">DE</span></button>
+    <button type="button" class="iconbtn" id="theme-btn" aria-label="Dunkles Erscheinungsbild"><svg class="ic-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="ic-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  </div>
+</header>
+</div>
+
+<main class="doc">
+  <h1 data-i18n="h1">Barrierefreiheit</h1>
+  <p class="intro" data-i18n="intro">Stacs soll für alle gut nutzbar sein. Hier siehst du, welche Bedienungshilfen von iOS die App unterstützt – und wo es noch Grenzen gibt.</p>
+  <nav class="toc" data-i18n-aria="aria.toc" aria-label="Inhalt">
+    <a href="#unterstuetzt" data-i18n="sup.h">Auf dem iPhone unterstützt</a><a href="#hinweise" data-i18n="tips.h">Gut zu wissen</a><a href="#kontakt" data-i18n="contact.h">Problem melden</a>
+  </nav>
+
+  <h2 id="unterstuetzt" data-i18n="sup.h">Auf dem iPhone unterstützt</h2>
+  <ul class="feat">
+    <li class="glass"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg></span><div><h3 data-i18n="f.vo.h">VoiceOver</h3><p data-i18n="f.vo.p">Alle Knöpfe, Karten und Felder haben verständliche Namen. Im Kartenstapel liest VoiceOver nur vor, was auch zu sehen ist.</p></div></li>
+    <li class="glass"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg></span><div><h3 data-i18n="f.vc.h">Sprachsteuerung</h3><p data-i18n="f.vc.p">Stacs lässt sich ganz mit der Stimme bedienen, zum Beispiel mit „Tippe auf Einstellungen“.</p></div></li>
+    <li class="glass"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19 8 6l5 13"/><path d="M4.6 15h6.8"/><path d="M14 19l3.5-9 3.5 9"/><path d="M15.2 16h4.6"/></svg></span><div><h3 data-i18n="f.lt.h">Größerer Text</h3><p data-i18n="f.lt.p">Texte wachsen mit der Schriftgröße, die du in iOS eingestellt hast – auch in den größten Stufen.</p></div></li>
+    <li class="glass"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></span><div><h3 data-i18n="f.dm.h">Dunkelmodus</h3><p data-i18n="f.dm.p">Hell, dunkel oder wie dein iPhone – du wählst in den Einstellungen von Stacs.</p></div></li>
+    <li class="glass"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="3"/><rect x="14" y="4" width="6" height="6" rx="1"/><path d="M7 14l3 6H4z"/><path d="M17 14l3 3-3 3-3-3z"/></svg></span><div><h3 data-i18n="f.dc.h">Ohne Farbe unterscheiden</h3><p data-i18n="f.dc.p">Stapel tragen einen Namen und ein Symbol, nicht nur eine Farbe.</p></div></li>
+    <li class="glass"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M12 3a9 9 0 0 1 0 18" fill="currentColor"/></svg></span><div><h3 data-i18n="f.sc.h">Ausreichender Kontrast</h3><p data-i18n="f.sc.p">Texte nutzen die Systemfarben von iOS und bleiben hell wie dunkel gut lesbar.</p></div></li>
+    <li class="glass"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" stroke-dasharray="2 3"/><circle cx="12" cy="12" r="4"/></svg></span><div><h3 data-i18n="f.rm.h">Bewegung reduzieren</h3><p data-i18n="f.rm.p">Ist „Bewegung reduzieren“ in iOS an, verzichtet Stacs auf eigene Animationen.</p></div></li>
+  </ul>
+
+  <h2 id="hinweise" data-i18n="tips.h">Gut zu wissen</h2>
+  <h3 data-i18n="t.card.h">Kartenschrift</h3>
+  <p data-i18n="t.card.p">Die Karten im Stapel haben eine eigene Schriftgröße – wie in Apple Wallet. Du stellst sie in Stacs unter Einstellungen › Darstellung › Kartenschrift ein.</p>
+  <h3 data-i18n="t.watch.h">Apple Watch und Widgets</h3>
+  <p data-i18n="t.watch.p">Die Bedienungshilfen auf der Apple Watch sind noch nicht vollständig geprüft. Widgets zeigen nur Titel, nie deine Nummern.</p>
+  <h3 data-i18n="t.media.h">Untertitel und Audiobeschreibungen</h3>
+  <p data-i18n="t.media.p">Stacs enthält keine Videos oder Tonaufnahmen – darum werden sie nicht gebraucht.</p>
+
+  <h2 id="kontakt" data-i18n="contact.h">Problem melden</h2>
+  <p><span data-i18n="contact.p">Wenn dir etwas auffällt – etwa ein Knopf ohne Namen oder abgeschnittener Text –, schreib mir an</span> <a href="mailto:hello@stacs.app">hello@stacs.app</a><span data-i18n="contact.p2">. Ich kümmere mich darum.</span></p>
+
+  <p class="asof"><span data-i18n="asof">Stand:</span> <span data-i18n="asof.date">9. Dezember 2026</span></p>
+</main>
+<footer class="foot">© 2026 Ben Turlach · <a href="index.html">Stacs</a> · <a href="rechtliches.html" data-i18n="legal">Rechtliches</a></footer>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  var EN = {
+  "back": "Back to home",
+  "aria.lang": "Language",
+  "aria.theme": "Appearance",
+  "aria.light": "Light",
+  "aria.dark": "Dark",
+  "aria.toc": "Contents",
+  "h1": "Accessibility",
+  "intro": "Stacs should work well for everyone. Here you can see which iOS accessibility features the app supports – and where there are still limits.",
+  "sup.h": "Supported on iPhone",
+  "tips.h": "Good to know",
+  "contact.h": "Report a problem",
+  "f.vo.h": "VoiceOver",
+  "f.vo.p": "All buttons, cards and fields have clear names. In a stack of cards, VoiceOver only reads what you can actually see.",
+  "f.vc.h": "Voice Control",
+  "f.vc.p": "You can use Stacs entirely with your voice, for example by saying “Tap Settings”.",
+  "f.lt.h": "Larger Text",
+  "f.lt.p": "Text grows with the font size you set in iOS – even at the largest sizes.",
+  "f.dm.h": "Dark Mode",
+  "f.dm.p": "Light, dark or matching your iPhone – you choose in the Stacs settings.",
+  "f.dc.h": "Differentiate Without Color",
+  "f.dc.p": "Stacks have a name and a symbol, not just a color.",
+  "f.sc.h": "Sufficient Contrast",
+  "f.sc.p": "Text uses the iOS system colors and stays easy to read in light and dark.",
+  "f.rm.h": "Reduce Motion",
+  "f.rm.p": "When “Reduce Motion” is on in iOS, Stacs skips its own animations.",
+  "t.card.h": "Card font size",
+  "t.card.p": "Cards in a stack have their own font size – just like in Apple Wallet. You can change it in Stacs under Settings › Appearance › Card Text Size.",
+  "t.watch.h": "Apple Watch and widgets",
+  "t.watch.p": "Accessibility on Apple Watch has not been fully tested yet. Widgets only show titles, never your numbers.",
+  "t.media.h": "Captions and audio descriptions",
+  "t.media.p": "Stacs contains no videos or audio recordings, so these are not needed.",
+  "contact.p": "If something doesn’t work for you – say, a button without a name or text that gets cut off – please write to",
+  "contact.p2": ". I’ll take care of it.",
+  "asof": "Last updated:",
+  "asof.date": "9 December 2026",
+  "title": "Stacs Accessibility",
+  "meta.desc": "Which iOS accessibility features the Stacs app supports – VoiceOver, Voice Control, Larger Text and more.",
+  "legal": "Legal"
+};
+  var els = Array.prototype.slice.call(document.querySelectorAll('[data-i18n]'));
+  var aria = Array.prototype.slice.call(document.querySelectorAll('[data-i18n-aria]'));
+  els.forEach(function(el){ el._de = el.textContent; });
+  aria.forEach(function(el){ el._de = el.getAttribute('aria-label'); });
+  var deTitle = document.title;
+  var metaDesc = document.querySelector('meta[name="description"]'), deDesc = metaDesc ? metaDesc.getAttribute('content') : '';
+  var langBtn = document.getElementById('lang-btn'), langCode = document.getElementById('lang-code');
+  function setLang(l){
+    root.setAttribute('lang', l);
+    els.forEach(function(el){ var k = el.getAttribute('data-i18n'); el.textContent = l === 'en' && EN[k] ? EN[k] : el._de; });
+    aria.forEach(function(el){ var k = el.getAttribute('data-i18n-aria'); el.setAttribute('aria-label', l === 'en' && EN[k] ? EN[k] : el._de); });
+    document.title = l === 'en' ? EN.title : deTitle;
+    if (metaDesc) metaDesc.setAttribute('content', l === 'en' ? EN['meta.desc'] : deDesc);
+    langCode.textContent = l === 'en' ? 'EN' : 'DE';
+    langBtn.setAttribute('aria-label', l === 'en' ? 'Auf Deutsch umschalten' : 'Switch to English');
+    langBtn.setAttribute('lang', l === 'en' ? 'de' : 'en');
+    try { localStorage.setItem('stacs-lang', l); } catch(e){}
+    if (typeof sync === 'function') sync();
+  }
+  function spin(b){ b.classList.remove('spin'); void b.offsetWidth; b.classList.add('spin'); }
+  var themeBtn = document.getElementById('theme-btn');
+  var media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  function isDark(){ var t = root.getAttribute('data-theme'); return t ? t === 'dark' : !!(media && media.matches); }
+  function sync(){ var d = isDark(); Array.prototype.forEach.call(document.querySelectorAll('meta[name="theme-color"]'), function(m){ m.setAttribute('content', d ? '#0e0f19' : '#f6f5f9'); }); themeBtn.setAttribute('aria-label', d ? (root.getAttribute('lang') === 'en' ? 'Switch to light appearance' : 'Helles Erscheinungsbild') : (root.getAttribute('lang') === 'en' ? 'Switch to dark appearance' : 'Dunkles Erscheinungsbild')); }
+  function setTheme(t){ root.setAttribute('data-theme', t); try { localStorage.setItem('stacs-theme', t); } catch(e){} sync(); }
+  try { var s = localStorage.getItem('stacs-theme'); if (s === 'light' || s === 'dark') root.setAttribute('data-theme', s); } catch(e){}
+  themeBtn.addEventListener('click', function(){ setTheme(isDark() ? 'light' : 'dark'); spin(themeBtn); });
+  if (media && media.addEventListener) media.addEventListener('change', sync);
+  sync();
+  var start = 'de';
+  try { var sl = localStorage.getItem('stacs-lang'); if (sl === 'de' || sl === 'en') start = sl; else if (!/^de\b/i.test(navigator.language || 'de')) start = 'en'; } catch(e){}
+  // Sprache aus dem Link (z. B. aus der App: ?lang=en#datenschutzerklaerung) hat Vorrang
+  try { var ql = new URLSearchParams(location.search).get('lang'); if (ql === 'de' || ql === 'en') start = ql; } catch(e){}
+  langBtn.addEventListener('click', function(){ setLang(root.getAttribute('lang') === 'en' ? 'de' : 'en'); spin(langBtn); });
+  setLang(start);
+})();
+</script>
+</body>
+</html>
