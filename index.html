@@ -323,6 +323,8 @@ h1,h2,h3{text-wrap:balance}
 .download .ctas{justify-content:center}
 .fine{font-size:13px;color:var(--fg2);margin-top:18px}
 .footer{border-top:1px solid var(--line);padding-block:52px 44px;font-size:13px;color:var(--fg2)}
+/* Unten in die Grundfarbe auslaufen: Safari zeigt unter dem Seitenende (hinter der Leiste) die Grundfarbe */
+.footer{background:linear-gradient(to bottom,transparent,var(--bg) 85%)}
 .fcols{display:grid;grid-template-columns:1.4fr repeat(3,minmax(0,1fr));gap:32px}
 /* Social Media: nur Symbole (Fußzeile + Startbereich). Neuer Kanal = ein weiterer <a> in beiden .socrow */
 .socrow{display:flex;gap:10px;flex-wrap:wrap}
@@ -431,7 +433,10 @@ h1,h2,h3{text-wrap:balance}
 @media (min-width:901px) and (max-width:1180px){.plans{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}}
 @media (max-width:900px){.plans{grid-template-columns:minmax(0,1fr);row-gap:28px}}
 /* Feiner Verlauf wie in der App: diagonaler Grundton + zwei weiche Farbflecken */
-.wash{position:fixed;inset:0 0 auto;height:100vh;height:100lvh;z-index:-1;pointer-events:none;background:radial-gradient(38rem 38rem at 88% 4%,var(--blob-a),transparent 70%),radial-gradient(34rem 34rem at 6% 96%,var(--blob-b),transparent 70%),linear-gradient(135deg,var(--wash-a),var(--wash-b) 55%,var(--wash-c));transition:opacity .4s}
+body{position:relative}
+/* Hintergrund „klebt“ (sticky) statt fest (fixed): Safari ab iOS 26 färbt bei festen Elementen den Bereich hinter der schwebenden Leiste einfarbig → sichtbare Kante */
+.wash{position:absolute;inset:0;z-index:-1;pointer-events:none;transition:opacity .4s}
+.wash::before{content:"";display:block;position:sticky;top:0;height:calc(100vh + 200px);height:calc(100lvh + 200px);margin-bottom:-200px;background:radial-gradient(38rem 38rem at 88% 4%,var(--blob-a),transparent 70%),radial-gradient(34rem 34rem at 6% 96%,var(--blob-b),transparent 70%),linear-gradient(135deg,var(--wash-a),var(--wash-b) 55%,var(--wash-c))}
 </style>
 </head>
 <body>
