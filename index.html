@@ -2,6 +2,16 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
+<script>
+/* Deutsch = /, Englisch = /en/. Weiterleiten nur bei ?lang= (Links aus der App) oder gespeicherter Wahl –
+   nie nach Browsersprache, sonst nimmt Google (englischer Browser) die deutsche Seite nicht auf. */
+(function(){
+  var en = document.documentElement.lang === 'en', q = null, s = null;
+  try { q = new URLSearchParams(location.search).get('lang'); } catch(e){}
+  try { s = localStorage.getItem('stacs-lang'); } catch(e){}
+  if (en ? q === 'de' : (q === 'en' || (q !== 'de' && s === 'en'))) location.replace((en ? '../?lang=de' : 'en/') + location.hash);
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Stacs – Alles Wichtige an einem Ort</title>
 <meta name="description" content="Stacs – Ausweise, Verträge, Versicherungen und Karten sicher an einem Ort. Nur auf deinem iPhone, offline, ohne Konto.">
@@ -11,8 +21,8 @@
 <meta name="apple-mobile-web-app-title" content="Stacs">
 <link rel="canonical" href="https://stacs.app/">
 <link rel="alternate" hreflang="de" href="https://stacs.app/">
-<link rel="alternate" hreflang="en" href="https://stacs.app/?lang=en">
-<link rel="alternate" hreflang="x-default" href="https://stacs.app/">
+<link rel="alternate" hreflang="en" href="https://stacs.app/en/">
+<link rel="alternate" hreflang="x-default" href="https://stacs.app/en/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Stacs", "url": "https://stacs.app/", "applicationCategory": "ProductivityApplication", "operatingSystem": "iOS 26 oder neuer", "description": "Ausweise, Verträge, Versicherungen und Karten sicher an einem Ort. Nur auf deinem iPhone, offline, ohne Konto.", "inLanguage": ["de", "en"], "image": "https://stacs.app/assets/og-image.png", "author": {"@type": "Person", "name": "Ben Turlach"}, "publisher": {"@type": "Person", "name": "Ben Turlach"}, "offers": [{"@type": "Offer", "name": "Kostenlos (bis 5 Karten)", "price": "0", "priceCurrency": "EUR"}, {"@type": "Offer", "name": "Abo monatlich", "price": "1.99", "priceCurrency": "EUR"}, {"@type": "Offer", "name": "Abo jährlich", "price": "12.99", "priceCurrency": "EUR"}, {"@type": "Offer", "name": "Für immer", "price": "39.99", "priceCurrency": "EUR"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Stacs", "url": "https://stacs.app/", "inLanguage": "de"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "de", "mainEntity": [{"@type": "Question", "name": "Kann ich Stacs schon testen?", "acceptedAnswer": {"@type": "Answer", "text": "Ja, Stacs ist gerade in der Beta. Tippe unten auf „Zur Beta anmelden“ und trag deine Adresse ein. Nach einem Klick in der Bestätigungsmail bist du angemeldet, und ich schicke dir eine Einladung, solange Plätze frei sind. Du testest mit Apples kostenloser App TestFlight und brauchst iOS 26 oder neuer. Auch wenn Stacs im App Store erscheint und bei wichtigen Neuigkeiten sage ich dir Bescheid. Abmelden kannst du dich jederzeit über den Link in jeder Mail."}}, {"@type": "Question", "name": "Was kostet Stacs?", "acceptedAnswer": {"@type": "Answer", "text": "Bis zu 5 Karten sind kostenlos – mit Texterkennung, Senden, PDF, Sicherung, Face ID, Widgets und Apple Watch. Das Abo schaltet unbegrenzt viele Karten, das Auslesen mit KI und Erinnerungen frei: 1,99 € im Monat, 12,99 € im Jahr (die erste Woche gratis) oder einmalig 39,99 € für immer. Auch empfangene Karten zählen zu den 5. Die Familienfreigabe gibt es in der ersten Version noch nicht."}}, {"@type": "Question", "name": "Was passiert, wenn mein Abo endet?", "acceptedAnswer": {"@type": "Answer", "text": "Nichts geht verloren: Alle Karten bleiben erhalten und lassen sich weiter öffnen, senden und sichern. Erinnerungen pausieren, und neue Karten legst du an, solange es insgesamt höchstens 5 sind. Schließt du wieder ein Abo ab, ist alles sofort wieder da."}}, {"@type": "Question", "name": "Brauche ich ein Konto?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Stacs funktioniert ohne Anmeldung, ohne E-Mail-Adresse und ohne Internet. Ein Abo schließt du über deinen Apple-Account im App Store ab."}}, {"@type": "Question", "name": "Was passiert, wenn ich ein neues iPhone bekomme?", "acceptedAnswer": {"@type": "Answer", "text": "Stacs ist Teil des iCloud-Backups deines iPhones. Stellst du das Backup auf dem neuen Gerät wieder her, sind alle Karten, Fotos und Dokumente wieder da. Alternativ erstellst du in den Einstellungen unter „Daten“ eine Sicherung mit Passwort und importierst sie auf dem neuen iPhone – immer vollständig, auch mit mehr als 5 Karten."}}, {"@type": "Question", "name": "Kann ich Karten an andere senden?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Du sendest eine Karte oder einen ganzen Stapel als Kopie – wer Stacs hat, übernimmt sie in die eigene App. Oder als PDF, bei dem du die Angaben und Dokumente auswählst. Beides geht auf Wunsch mit Passwort und über das Teilen-Fenster von iOS, auch ohne Abo."}}, {"@type": "Question", "name": "Welche KI steckt in Stacs?", "acceptedAnswer": {"@type": "Answer", "text": "Mit dem Abo liest Apple Intelligence neue Karten aus – offline, direkt auf deinem iPhone. Alternativ wählst du in den Einstellungen unter „KI-Assistent“ ChatGPT, Gemini oder Claude mit deinem eigenen API-Schlüssel; vor der ersten Übertragung fragt Stacs um Erlaubnis. Ohne Abo übernimmt die Texterkennung des iPhones, ebenfalls offline."}}, {"@type": "Question", "name": "Funktioniert Stacs ohne Internet?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Karten, Suche, Erinnerungen, Face ID, PDF, Sicherung, Widgets, die Apple Watch und das Auslesen mit Apple Intelligence oder der Texterkennung laufen komplett offline. Internet braucht Stacs nur für eine Cloud-KI, wenn du sie einschaltest."}}, {"@type": "Question", "name": "Auf welchen Geräten läuft Stacs?", "acceptedAnswer": {"@type": "Answer", "text": "Auf dem iPhone ab iOS 26, auch auf dem iPhone Duo. Der KI-Scan mit Apple Intelligence braucht ein unterstütztes Gerät; die Texterkennung ohne KI funktioniert überall. Auf der Apple Watch ab watchOS 26 (Series 6 oder neuer, SE ab 2. Generation, Ultra) siehst du deine Karten auch am Handgelenk."}}, {"@type": "Question", "name": "Ersetzt Stacs meinen Ausweis?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Stacs ist dein Spickzettel für Nummern und Daten – kein amtlicher Ausweis, keine Krankenversicherungskarte und keine digitale Brieftasche des Staates. Bei Kontrollen, Behörden oder Ärzten brauchst du weiterhin das Original."}}, {"@type": "Question", "name": "In welchen Sprachen gibt es Stacs?", "acceptedAnswer": {"@type": "Answer", "text": "Auf Deutsch und Englisch. Die Sprache folgt deinem iPhone und lässt sich in der App umstellen."}}]}</script>
@@ -79,6 +89,8 @@ h1,h2,h3{text-wrap:balance}
 :focus-visible{outline:2px solid var(--brand);outline-offset:3px;border-radius:12px}
 
 /* Kopfzeile: Logo links, Navigation mittig, Sprache/Erscheinungsbild/Laden rechts */
+.lang-hint{display:block;padding:calc(env(safe-area-inset-top,0px) + 12px) 20px 4px;text-align:center;font-size:15px;line-height:20px}
+.lang-hint[hidden]{display:none}
 .topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;padding-top:12px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .nav{max-width:1120px;margin:0 auto;border-radius:999px;display:flex;align-items:center;gap:16px;padding:7px 7px 7px 16px;transition:box-shadow .4s,background .4s}
 .topbar.scrolled .nav{background:var(--glass-strong);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 14px 40px var(--shade)}
@@ -345,8 +357,6 @@ h1,h2,h3{text-wrap:balance}
 .js .tiles .reveal:nth-child(3n){transition-delay:.16s}
 .js .pillars .reveal:nth-child(2){transition-delay:.1s}
 .js .pillars .reveal:nth-child(3){transition-delay:.2s}
-.lang-fade{animation:langfade .45s ease both}
-@keyframes langfade{from{opacity:.2}to{opacity:1}}
 
 @media (min-width:901px) and (max-width:1180px){
   .story-grid{grid-template-columns:minmax(0,1fr) 300px;gap:48px}
@@ -442,6 +452,7 @@ body{position:relative}
 </head>
 <body id="top">
 <div class="wash" aria-hidden="true"></div>
+<a class="lang-hint" id="lang-hint" href="en/" lang="en" hidden>This page is also available in English ›</a>
 <div class="topbar" id="topbar">
 <header class="nav glass">
   <a class="brandmark" href="#top" data-i18n-aria="aria.home" aria-label="Stacs – zum Seitenanfang">
@@ -879,7 +890,7 @@ body{position:relative}
   var lang = 'de';
   var langBtn = document.getElementById('lang-btn'), langCode = document.getElementById('lang-code');
 
-  function setLang(l, animate){
+  function setLang(l){
     lang = l;
     root.setAttribute('lang', l);
     textEls.forEach(function(el){ var k = el.getAttribute('data-i18n'); el.textContent = l === 'en' && EN[k] ? EN[k] : el._de; });
@@ -893,7 +904,6 @@ body{position:relative}
     langBtn.setAttribute('lang', l === 'en' ? 'de' : 'en');
     device.setAttribute('aria-label', LABELS[l][active]);
     splitBig(); moveKnob(); syncTheme();
-    if (animate){ var m = document.querySelector('main'); m.classList.remove('lang-fade'); void m.offsetWidth; m.classList.add('lang-fade'); }
     try { localStorage.setItem('stacs-lang', l); } catch(e){}
   }
 
@@ -998,12 +1008,15 @@ body{position:relative}
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', function(){ moveKnob(); onScroll(); });
 
-  var startLang = 'de';
-  try { var savedL = localStorage.getItem('stacs-lang'); if (savedL === 'de' || savedL === 'en') startLang = savedL; else if (!/^de\b/i.test(navigator.language || 'de')) startLang = 'en'; } catch(e){}
-  // Sprache aus dem Link (z. B. aus der App: ?lang=en#fragen) hat Vorrang
-  try { var qL = new URLSearchParams(location.search).get('lang'); if (qL === 'de' || qL === 'en') startLang = qL; } catch(e){}
-  langBtn.addEventListener('click', function(){ setLang(lang === 'en' ? 'de' : 'en', true); spin(langBtn); });
-  setLang(startLang, false);
+  // Jede Sprache hat ihre eigene Adresse (/ und /en/); der Knopf wechselt die Seite
+  langBtn.addEventListener('click', function(){
+    var en = lang === 'en';
+    try { localStorage.setItem('stacs-lang', en ? 'de' : 'en'); } catch(e){}
+    location.href = (en ? '../?lang=de' : 'en/') + location.hash;
+  });
+  var hint = document.getElementById('lang-hint');
+  if (hint && !/^de\b/i.test(navigator.language || 'de')) hint.hidden = false;
+  setLang(root.lang === 'en' ? 'en' : 'de');
   pick();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveKnob);
 })();
