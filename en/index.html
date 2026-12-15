@@ -269,22 +269,21 @@ h1,h2,h3{text-wrap:balance}
 .pr-why p{margin:0;font-size:16px;line-height:1.55;color:var(--fg2)}
 .pr-why strong{color:var(--fg)}
 .pr-why-ic{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:#5B63F5;color:#fff}
-.cmp{width:100%;margin-top:20px;border-collapse:separate;border-spacing:0;background:var(--tile);border:1px solid var(--line);border-radius:22px;overflow:hidden;font-size:15px}
-.cmp th,.cmp td{padding:14px 20px;text-align:left;border-bottom:1px solid var(--line)}
-.cmp tbody tr:last-child th,.cmp tbody tr:last-child td{border-bottom:0}
-.cmp thead th{font-size:14px;color:var(--fg2);font-weight:600}
-.cmp tbody th{font-weight:500;color:var(--fg)}
-.cmp td{width:22%;color:var(--fg2);text-align:center}.cmp thead th:not(:first-child){text-align:center}
-.cmp tbody .g th{padding-top:34px;padding-bottom:12px;font-size:19px;font-weight:700;letter-spacing:-.01em;color:var(--brand-ink)}.cmp tbody .g:first-child th{padding-top:22px}
-.cmp td.y{color:var(--brand-ink);font-weight:700}
-@media (max-width:560px){.cmp th,.cmp td{padding:12px 10px;font-size:14px}}
+
+
+
+
+
+
+
+
 
 .navcta{gap:6px}.navcta .nc-short{display:none}
 @media (max-width:560px){.tools .btn-primary.navcta{display:inline-flex;padding-inline:12px;min-height:40px;font-size:14px;gap:5px}.nav{gap:8px}.tools{gap:6px}.navcta .nc-long{display:none}.navcta .nc-short{display:inline}}
-@media (max-width:360px){.navcta .nc-short{display:none}.tools .btn-primary.navcta{padding-inline:11px}.cmp th,.cmp td{padding:11px 6px;font-size:13px;overflow-wrap:anywhere;hyphens:auto}.cmp tbody .g th{font-size:17px}}
+@media (max-width:360px){.navcta .nc-short{display:none}.tools .btn-primary.navcta{padding-inline:11px}}
 .m-head{font-size:24px;letter-spacing:-.02em;margin:64px 0 0}
 #alltag .moments{margin-top:20px}
-.cmp-more{margin-top:20px}.cmp-more summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:600;color:var(--brand-ink);padding:10px 0}.cmp-more summary::-webkit-details-marker{display:none}.cmp-more svg{transition:transform .3s var(--ease)}.cmp-more[open] svg{transform:rotate(180deg)}.cmp-more .cmp{margin-top:8px}
+
 /* Abschnitte */
 .section{padding-block:128px}
 .kicker{font-size:15px;font-weight:600;color:var(--brand-ink);margin:0 0 12px}
@@ -631,44 +630,7 @@ body{position:relative}
     <div class="plan hi reveal"><span class="badge" data-i18n="pr.y.badge">Save 45%</span><h3 data-i18n="pr.y.h">Yearly</h3><p class="price" data-i18n="pr.y.price">€12.99</p><p class="per" data-i18n="pr.y.per">per year · just €1.08 a month</p><p class="note" data-i18n="pr.y.trial">Cancel any time</p><ul><li class="base"><svg class="ck" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M7.5 12.3l3 3 6-6.3" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="pr.p.0">Everything in Free</span></li><li><svg class="ck" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M7.5 12.3l3 3 6-6.3" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="pr.p.1">Unlimited cards</span></li></ul></div>
     <div class="plan reveal"><h3 data-i18n="pr.l.h">Lifetime</h3><p class="price" data-i18n="pr.l.price">€39.99</p><p class="per" data-i18n="pr.l.per">one-time</p><p class="note" data-i18n="pr.l.note">Pay once, no subscription</p><ul><li class="base"><svg class="ck" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M7.5 12.3l3 3 6-6.3" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="pr.p.0">Everything in Free</span></li><li><svg class="ck" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M7.5 12.3l3 3 6-6.3" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="pr.p.1">Unlimited cards</span></li></ul></div>
   </div>
-  <div class="pr-why reveal"><span class="pr-why-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span><p><strong data-i18n="pr.why.h">A forgotten subscription costs more than Stacs.</strong> <span data-i18n="pr.why.p">Gym, streaming, phone contract: add the date you can cancel by, and Stacs reminds you in time – up to two months ahead. A single missed renewal usually costs more than a year of Stacs.</span></p></div>
-  <details class="cmp-more reveal"><summary><span data-i18n="cmp.open">Compare all features</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-  <table class="cmp">
-    <thead><tr><th></th><th data-i18n="pr.free.h">Free</th><th data-i18n="cmp.sub">Subscription or Lifetime</th></tr></thead>
-    <tbody>
-      <tr class="g"><th colspan="3" scope="colgroup" data-i18n="cmp.g1">Cards and stacks</th></tr>
-      <tr><th data-i18n="cmp.r1">Cards</th><td data-i18n="cmp.r1a">up to 5</td><td data-i18n="cmp.r1b">unlimited</td></tr>
-      <tr><th data-i18n="cmp.r8">Your own stacks with icon and color</th><td class="y">✓</td><td class="y">✓</td></tr>
-      <tr><th data-i18n="cmp.r9">Favorites and sorting</th><td class="y">✓</td><td class="y">✓</td></tr>
-      <tr><th data-i18n="cmp.r10">Search, including the text in your documents</th><td class="y">✓</td><td class="y">✓</td></tr>
-      <tr><th data-i18n="cmp.r11">Photos and PDFs on every card</th><td class="y">✓</td><td class="y">✓</td></tr>
-      <tr class="g"><th colspan="3" scope="colgroup" data-i18n="cmp.g2">Adding</th></tr>
-      <tr><th data-i18n="cmp.r12">Scan, take a photo or choose from Photos and Files</th><td class="y">✓</td><td class="y">✓</td></tr>
-      <tr><th data-i18n="cmp.r13">Crop and rotate photos</th><td class="y">✓</td><td class="y">✓</td></tr>
-      <tr><th data-i18n="cmp.r2">Reading with text recognition</th><td class="y">✓</td><td class="y">✓</td></tr>
-      <tr><th data-i18n="cmp.r3">Reading with Apple Intelligence on supported iPhones</th><td class="y">✓</td><td class="y">✓</td></tr>
-      <tr class="g"><th colspan="3" scope="colgroup" data-i18n="cmp.g3">Reminders</th></tr>
-      <tr><th data-i18n="cmp.r4">Reminders for expiry and cancellation dates</th><td class="y">✓</td><td class="y">✓</td></tr>
-      <tr class="g"><th colspan="3" scope="colgroup" data-i18n="cmp.g4">Protection</th></tr>
-      <tr><th data-i18n="cmp.r6">Lock with Face ID</th><td class="y">✓</td><td class="y">✓</td></tr>
-      <tr><th data-i18n="cmp.r14">Hide all values with one tap</th><td class="y">✓</td><td class="y">✓</td></tr>
-      <tr><th data-i18n="cmp.r15">Blurred screen in the App Switcher</th><td class="y">✓</td><td class="y">✓</td></tr>
-      <tr><th data-i18n="cmp.r16">Backup with a password</th><td class="y">✓</td><td class="y">✓</td></tr>
-      <tr class="g"><th colspan="3" scope="colgroup" data-i18n="cmp.g5">Sending</th></tr>
-      <tr><th data-i18n="cmp.r5">Send cards and stacks as a copy</th><td class="y">✓</td><td class="y">✓</td></tr>
-      <tr><th data-i18n="cmp.r17">Send as a PDF, with an optional password</th><td class="y">✓</td><td class="y">✓</td></tr>
-      <tr><th data-i18n="cmp.r18">Copy details with one tap</th><td class="y">✓</td><td class="y">✓</td></tr>
-      <tr class="g"><th colspan="3" scope="colgroup" data-i18n="cmp.g6">Always at hand</th></tr>
-      <tr><th data-i18n="cmp.r7">Apple Watch</th><td class="y">✓</td><td class="y">✓</td></tr>
-      <tr><th data-i18n="cmp.r19">Widgets for the Home Screen and Lock Screen</th><td class="y">✓</td><td class="y">✓</td></tr>
-      <tr><th data-i18n="cmp.r20">Open a card from Control Center</th><td class="y">✓</td><td class="y">✓</td></tr>
-      <tr class="g"><th colspan="3" scope="colgroup" data-i18n="cmp.g7">Personalizing</th></tr>
-      <tr><th data-i18n="cmp.r21">Light, Dark and background</th><td class="y">✓</td><td class="y">✓</td></tr>
-      <tr><th data-i18n="cmp.r22">Card text size</th><td class="y">✓</td><td class="y">✓</td></tr>
-      <tr><th data-i18n="cmp.r23">English and German</th><td class="y">✓</td><td class="y">✓</td></tr>
-    </tbody>
-  </table>
-  </details>
+  <div class="pr-why reveal"><span class="pr-why-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span><p><strong data-i18n="pr.why.h">Never forget a subscription again.</strong> <span data-i18n="pr.why.p">Gym, streaming, phone contract: add the date you can cancel by, and Stacs reminds you in time – up to two months ahead. For free.</span></p></div>
   <p class="fine-l reveal" data-i18n="pr.fine">Prices in euros incl. VAT; the App Store shows the price for your country. Subscriptions renew automatically and can be cancelled any time in your Apple Account settings. When a subscription ends, all your cards stay.</p>
 </div>
 </section>
@@ -762,7 +724,7 @@ body{position:relative}
     's0.eyebrow':'Stacs for iPhone · Now in beta','s0.title':'Everything important. Safe in one place.','s0.body':'Customer numbers, ID details and other documents – at hand in seconds instead of buried in folders or photos. Stored on your iPhone.','tr.1':'Offline','tr.2':'No account','tr.3':'No tracking','tr.4':'No ads',
     'm.kicker':'Everyday life','m.title':'Sound familiar?','m.sub':'A few moments where Stacs saves you time and hassle.','m1.h':'“Your customer number?”','m1.p':'On a support call, your customer and contract numbers are right at hand – no digging through folders or emails.','m1.c':'Phone contract','m1.s':'Contracts','m1.k1':'Customer no.','m1.k2':'Contract no.','m2.h':'Right before your trip.','m2.p':'Stacs reminds you before your passport or ID expires – up to two months ahead.','m2.c':'Passport','m2.n':'In 2 months: Expiry date (14 Feb 2027)','m3.h':'In an emergency.','m3.p':'Blood type, allergies and emergency contact are ready on one card – even on your Apple Watch.','m3.c':'Emergency','m3.s':'Health','m3.k1':'Blood type','m3.k2':'Allergies','m3.k3':'Emergency contact','m3.v3':'Anna (sister)','m4.h':'When you move.','m4.p':'Electricity, internet, insurance: every contract with its customer number at a glance while you update your address everywhere.','m4.c1':'Electricity','m4.c2':'Internet','m4.c3':'Rental agreement','m4.s':'Home','m4.k1':'Landlord','m4.v1':'Property management','m4.k2':'Contract no.',
     'ab.kicker':'The story behind Stacs','ab.title':'15 minutes on hold. For nothing.','ab.alt':'Portrait of Ben Turlach','ab.credit':'Photo: Julia Knoblauch','ab.p1':'I was in the car, stuck on hold with my internet provider for a quarter of an hour. When someone finally picked up and I had explained everything, they asked for my customer number and hotline PIN. Of course I didn’t have them with me – and without them, nothing could be done. Time wasted, problem unsolved.','ab.p2':'That day, the idea for Stacs was born: all your important numbers safely on your iPhone, right at hand when you need them. No account, no ads, no tracking – just the way I’d want it myself. And it’s almost here.','ab.p0':'By day I work in field sales – I build Stacs on the side, as a hobby, in the evenings and at weekends.','ab.p3':'Tell me what you’re missing or what I could do better – I read every email:','ab.role':'Indie app developer from Germering near Munich',
-    'u.kicker':'The difference','u.title':'Numbers, not photos.','u.sub':'A photo of your contract won’t help much on a support call. Stacs pulls out the numbers and shows them so you can read or copy them instantly.','u.copy':'Copy','u.cap1':'Photo of a document: zoom, search, type it out.','u.cap2':'Stacs: read it or copy it with one tap.','u.p1.h':'Reads the numbers for you','u.p1.p':'Take a photo – Stacs recognizes customer, contract and ID numbers and creates the card for you.','u.p2.h':'Copy it, then it’s gone','u.p2.p':'One tap puts the number on the clipboard. After two minutes, Stacs clears it again.','u.p3.h':'On your wrist, too','u.p3.p':'Phone left in the car? The number is on your Apple Watch.','pr.why.h':'A forgotten subscription costs more than Stacs.','pr.why.p':'Gym, streaming, phone contract: add the date you can cancel by, and Stacs reminds you in time – up to two months ahead. A single missed renewal usually costs more than a year of Stacs.','cmp.open':'Compare all features','cmp.sub':'Subscription or Lifetime','cmp.r1a':'up to 5','cmp.r1b':'unlimited','cmp.g1':'Cards and stacks','cmp.r1':'Cards','cmp.r8':'Your own stacks with icon and color','cmp.r9':'Favorites and sorting','cmp.r10':'Search, including the text in your documents','cmp.r11':'Photos and PDFs on every card','cmp.g2':'Adding','cmp.r12':'Scan, take a photo or choose from Photos and Files','cmp.r13':'Crop and rotate photos','cmp.r2':'Reading with text recognition','cmp.r3':'Reading with Apple Intelligence on supported iPhones','cmp.g3':'Reminders','cmp.r4':'Reminders for expiry and cancellation dates','cmp.g4':'Protection','cmp.r6':'Lock with Face ID','cmp.r14':'Hide all values with one tap','cmp.r15':'Blurred screen in the App Switcher','cmp.r16':'Backup with a password','cmp.g5':'Sending','cmp.r5':'Send cards and stacks as a copy','cmp.r17':'Send as a PDF, with an optional password','cmp.r18':'Copy details with one tap','cmp.g6':'Always at hand','cmp.r7':'Apple Watch','cmp.r19':'Widgets for the Home Screen and Lock Screen','cmp.r20':'Open a card from Control Center','cmp.g7':'Personalizing','cmp.r21':'Light, Dark and background','cmp.r22':'Card text size','cmp.r23':'English and German','q13.q':'Does Stacs replace my ID?','q13.a':'No. Stacs is your cheat sheet for numbers and details – not an official ID, health insurance card or government digital wallet. For checks, authorities or doctors you still need the original.','ft.24h':'Replies usually within 24 hours',
+    'u.kicker':'The difference','u.title':'Numbers, not photos.','u.sub':'A photo of your contract won’t help much on a support call. Stacs pulls out the numbers and shows them so you can read or copy them instantly.','u.copy':'Copy','u.cap1':'Photo of a document: zoom, search, type it out.','u.cap2':'Stacs: read it or copy it with one tap.','u.p1.h':'Reads the numbers for you','u.p1.p':'Take a photo – Stacs recognizes customer, contract and ID numbers and creates the card for you.','u.p2.h':'Copy it, then it’s gone','u.p2.p':'One tap puts the number on the clipboard. After two minutes, Stacs clears it again.','u.p3.h':'On your wrist, too','u.p3.p':'Phone left in the car? The number is on your Apple Watch.','pr.why.h':'Never forget a subscription again.','pr.why.p':'Gym, streaming, phone contract: add the date you can cancel by, and Stacs reminds you in time – up to two months ahead. For free.','q13.q':'Does Stacs replace my ID?','q13.a':'No. Stacs is your cheat sheet for numbers and details – not an official ID, health insurance card or government digital wallet. For checks, authorities or doctors you still need the original.','ft.24h':'Replies usually within 24 hours',
     'cta.store':'Download on the App Store','cta.follow':'Follow @stacs.app','cta.notify':'Sign up for the beta','cta.more':'Learn more',
     's1.eyebrow':'Scan & read','s1.title':'Snap it instead of typing it.','s1.body':'Scan a document, take a photo or pick a picture or file. Stacs recognizes the title, stack and numbers and creates the card – right on your iPhone, without internet. Stacs can also crop and straighten your photos automatically. On supported iPhones, Apple Intelligence reads it; on all others, text recognition does.',
     's2.eyebrow':'Reminders','s2.title':'Never miss an expiry date again.','s2.body':'Stacs reminds you on the expiry date or up to two months ahead – for your ID, your phone contract or your insurance.',
