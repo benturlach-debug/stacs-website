@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<script>(function(r){r.classList.add('js');try{var t=localStorage.getItem('stacs-theme');if(t==='dark'||t==='light')r.dataset.theme=t}catch(e){}})(document.documentElement)</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stacs im Detail – so wird aus Papier eine Karte</title>
+<meta name="description" content="Sieh dir an, wie Stacs Dokumente auf deinem iPhone ausliest, Werte verdeckt, rechtzeitig erinnert und auf der Apple Watch aussieht.">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0B0B10" media="(prefers-color-scheme: dark)">
+<meta name="format-detection" content="telephone=no">
+<link rel="canonical" href="https://stacs.app/produkt.html">
+<link rel="alternate" hreflang="de" href="https://stacs.app/produkt.html"><link rel="alternate" hreflang="en" href="https://stacs.app/en/produkt.html"><link rel="alternate" hreflang="x-default" href="https://stacs.app/en/produkt.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Stacs">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Stacs im Detail – so wird aus Papier eine Karte">
+<meta property="og:description" content="Sieh dir an, wie Stacs Dokumente auf deinem iPhone ausliest, Werte verdeckt, rechtzeitig erinnert und auf der Apple Watch aussieht.">
+<meta property="og:url" content="https://stacs.app/produkt.html">
+<meta property="og:image" content="https://stacs.app/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Stacs – Logo und „Alles Wichtige. Sicher an einem Ort.“">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="assets/stacs-icon-light.png">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<style>
+/* Produktseite „Eine Karte genügt.“: fünf Szenen, jede angeheftet. Der Fortschritt p (0–1) einer Szene steuert alles (Skript unten).
+   Grundwerte, Leiste, Knöpfe und Fuß wie in index.html. */
+:root{
+  color-scheme:light;
+  --brand:#5B63F5; --ink-brand:#4950E0;
+  --s3:#C7C7FA; --s2:#9EA1FA; --s-line:#EDEDFC; --s-ink:#1D1D1F; --s-ink2:rgba(29,29,31,.78);
+  --bg:#FFFFFF; --soft:#F3F3F8; --card:#FFFFFF; --fg:#1D1D1F; --fg2:#636368; --line:rgba(29,29,31,.13);
+  --night:#11131F;
+  /* Hintergründe wie vor v543: Weiß, abgesetzte Flächen in Apple-Grau */
+  --night-bg:#F5F5F7;
+  --night-fg:#1D1D1F; --night-fg2:#636368; --panel:#F3F3F8;
+  --page:none;
+  --shadow:0 2px 6px rgba(20,22,60,.05),0 22px 50px -18px rgba(20,22,60,.22);
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --gap:clamp(96px,13vw,184px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  color-scheme:dark; --ink-brand:#A3A8FF; --s3:#323466; --s2:#5155A6; --s-ink:#F5F5F7; --s-ink2:rgba(245,245,247,.84);
+  --bg:#0B0B10; --soft:#15161E; --card:#1F2029; --fg:#F5F5F7; --fg2:#A6A6AD; --line:rgba(255,255,255,.15);
+  --night-bg:#15161E; --night-fg:#F5F5F7; --night-fg2:#B4B4BE; --panel:#1B1C27;
+  --shadow:0 22px 50px -18px rgba(0,0,0,.7)}}
+:root[data-theme=dark]{
+  color-scheme:dark; --ink-brand:#A3A8FF; --s3:#323466; --s2:#5155A6; --s-ink:#F5F5F7; --s-ink2:rgba(245,245,247,.84);
+  --bg:#0B0B10; --soft:#15161E; --card:#1F2029; --fg:#F5F5F7; --fg2:#A6A6AD; --line:rgba(255,255,255,.15);
+  --night-bg:#15161E; --night-fg:#F5F5F7; --night-fg2:#B4B4BE; --panel:#1B1C27;
+  --shadow:0 22px 50px -18px rgba(0,0,0,.7)}
+
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg) var(--page);color:var(--fg);font:17px/1.55 var(--font);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,p,ul,figure{margin:0;padding:0}
+ul{list-style:none}
+h1,h2,h3{text-wrap:balance;letter-spacing:-.03em;line-height:1.05;font-weight:700}
+p{text-wrap:pretty}
+a{color:var(--ink-brand);text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+a,button,summary{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--ink-brand);outline-offset:3px;border-radius:12px}
+.on-brand :focus-visible{outline-color:#fff}
+.wrap{width:100%;max-width:1240px;margin-inline:auto;padding-inline:max(24px,env(safe-area-inset-left),env(safe-area-inset-right))}
+.sec{padding-block:var(--gap)}
+.h2{font-size:clamp(38px,6vw,84px)}
+.sub{font-size:clamp(18px,1.55vw,21px);line-height:1.5;color:var(--fg2);max-width:36em;margin-top:24px}
+.vo{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:16px;top:16px;z-index:99;background:#fff;color:#1d1d1f;padding:12px 18px;border-radius:99px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:99px;font-weight:600;font-size:17px;line-height:1;white-space:nowrap;background:var(--brand);color:#fff;transition:transform .25s var(--ease),background .2s}
+[hidden]{display:none!important}
+.btn:active{transform:scale(.97)}
+.btn.white{background:#fff;color:#3E45D6}
+.btn.line{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6)}
+@media(hover:hover){.btn:hover{background:#4950E0}.btn.white:hover{background:#EDEDFC}.btn.line:hover{background:rgba(255,255,255,.14)}}
+
+/* Leiste */
+.bar{position:sticky;top:0;z-index:50;height:0}
+.nav{position:relative;top:calc(env(safe-area-inset-top,0px) + 12px);margin-inline:auto;width:min(1240px,calc(100% - 24px));height:60px;display:flex;align-items:center;gap:6px;padding:0 8px 0 20px;border-radius:99px;color:var(--fg);transition:background .35s,color .35s,box-shadow .35s}
+.nav a{color:inherit}
+.logo{display:flex;align-items:center;gap:7px;font:800 24px/1 "Baloo 2",var(--font);letter-spacing:-.03em;margin-right:auto;min-height:44px}
+.logo span{position:relative;top:.1em}
+.logo svg{width:25px}
+.logo rect{transition:transform .4s var(--ease),fill .3s}
+.logo .a{fill:var(--s3)}.logo .b{fill:var(--s2)}.logo .c{fill:var(--brand)}.logo .d{fill:#EDEDFC}
+.nav .lnk{font-size:15px;padding:11px 13px;border-radius:99px}
+.nav .btn{min-height:44px;padding:0 18px;font-size:15px;background:var(--brand);color:#fff}
+.ico{width:44px;height:44px;display:grid;place-items:center;border-radius:50%}
+.ico svg{width:20px}
+.lang{font-size:13px;font-weight:600;letter-spacing:.02em}
+.scrolled .nav{background:color-mix(in srgb,var(--card) 90%,transparent);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);color:var(--fg);box-shadow:0 0 0 1px var(--line),0 10px 30px -12px rgba(20,22,60,.25)}
+.scrolled .logo .a{fill:var(--s3)}.scrolled .logo .b{fill:var(--s2)}.scrolled .logo .c{fill:var(--brand)}.scrolled .logo .d{fill:#EDEDFC}
+.scrolled .nav .btn{background:var(--brand);color:#fff}
+.scrolled.over .nav{background:rgba(24,26,66,.74);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+.over .logo .a{fill:#A0A4F9}.over .logo .b{fill:#CBCDFC}.over .logo .c{fill:#fff}.over .logo .d{fill:#5B63F5}
+.over .nav{color:#fff}.over .nav .btn{background:#fff;color:#3E45D6}
+@media(hover:hover){.nav .lnk:hover,.ico:hover{background:rgba(128,128,150,.18)}.logo:hover .a{transform:translateY(34px)}.logo:hover .b{transform:translateY(18px)}}
+.menu{display:none}
+.mp{position:fixed;inset:calc(env(safe-area-inset-top,0px) + 80px) 12px auto auto;margin:0;width:min(290px,calc(100% - 24px));padding:10px;border:0;border-radius:28px;background:var(--card);color:var(--fg);box-shadow:0 0 0 1px var(--line),0 24px 60px -12px rgba(14,15,40,.45)}
+.mp a,.mp button{display:flex;align-items:center;width:100%;min-height:48px;padding:0 16px;border-radius:18px;font-size:17px;text-align:left}
+.mp button{border-top:1px solid var(--line);border-radius:0 0 18px 18px;margin-top:6px}
+@media(hover:hover){.mp a:hover{background:rgba(128,128,150,.16)}}
+@media(max-width:900px){.nav .lnk,#theme,#lang{display:none}.menu{display:grid}}
+@media(prefers-reduced-transparency:reduce){.scrolled .nav{background:var(--card)}.scrolled.over .nav{background:#1B1D42}}
+
+/* iPhone: echter Bildschirm im Apple-Rahmen (1350 × 2760, Öffnung 72/69, 1206 × 2622) */
+.phone{position:relative;aspect-ratio:1350/2760;width:100%}
+.phone .scr{position:absolute;left:5.33%;top:2.5%;width:89.34%;height:95%;object-fit:cover;border-radius:14.6%/6.7%}
+.phone .frm{position:absolute;inset:0;width:100%;height:100%}
+
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.hint{margin-top:16px;font-size:15px;line-height:1.45;color:#fff}
+.rows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,64px);margin-top:clamp(44px,5vw,72px)}
+.rows h3{font-size:23px;letter-spacing:-.02em}
+.rows p{color:var(--fg2);margin-top:8px}
+
+.end{background:var(--brand);color:#fff;text-align:center;overflow:clip;padding-top:var(--gap)}
+.end .h2{font-size:clamp(44px,8vw,116px);letter-spacing:-.045em}
+.end .sub{color:#fff;margin-inline:auto}
+.end .acts{justify-content:center}
+.go{display:flex;gap:40px clamp(32px,5vw,72px);justify-content:center;align-items:flex-start;margin-top:clamp(56px,7vw,96px);text-align:left}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(24px,3vw,44px);flex:1;counter-reset:s;list-style:none;margin:0;padding:0}
+.steps li{counter-increment:s;border-top:1.5px solid rgba(255,255,255,.5);padding-top:16px}
+.steps h3{font-size:20px;letter-spacing:-.015em}.steps h3::before{content:counter(s) ". "}
+.steps p{margin-top:8px;font-size:16px;line-height:1.45}
+.qr{width:148px;flex:none;font-size:14px;line-height:1.4}.qr svg{display:block;width:100%;border-radius:18px;background:#fff;color:#0E0F19;fill:currentColor;margin-bottom:10px}
+@media(max-width:800px),(hover:none){.qr{display:none}}
+@media(max-width:800px){.steps{grid-template-columns:minmax(0,1fr)}}
+footer{background:var(--bg);padding:64px 0 max(40px,env(safe-area-inset-bottom));font-size:15px;position:relative}
+.fc{display:grid;grid-template-columns:1.7fr 1fr 1.3fr 1.1fr;gap:40px}
+footer h3{font-size:15px;letter-spacing:0;margin-bottom:8px}
+footer a,footer .fc li{color:var(--fg2);display:inline-block;padding:5px 0}
+footer .fc li{display:block;padding:0}
+footer a.ig{display:inline-grid;place-items:center;width:44px;height:44px;margin:12px 0 0 -10px;padding:0;border-radius:50%}.ig svg{width:24px}
+footer .logo{display:flex;color:var(--fg);padding:0}
+footer .logo .a{fill:var(--s3)}footer .logo .b{fill:var(--s2)}footer .logo .c{fill:var(--brand)}footer .logo .d{fill:#EDEDFC}
+footer p{color:var(--fg2)}
+.fb{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:48px;padding-top:20px;border-top:1px solid var(--line);color:var(--fg2);font-size:13px}
+@media(hover:hover){footer a:hover{color:var(--fg)}}
+
+.motion .rv{opacity:0;translate:0 28px;transition:opacity .7s,translate .9s var(--ease)}
+.motion .rv.on{opacity:1;translate:0 0}
+
+@media(max-width:800px){.rows{grid-template-columns:minmax(0,1fr)}.fc{grid-template-columns:1fr 1fr}.fc>:first-child{grid-column:1/-1}}
+@media(max-width:380px){.nav{padding-left:14px}.nav .btn{padding:0 14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Karte wie in der App (Maße aus dem Bildschirmfoto: 1080 × 685), alles relativ zur Kartenbreite – bleibt beim Zoomen scharf */
+.cardbox{container-type:inline-size;width:100%}
+.card{position:relative;width:100cqw;height:63.43cqw;background:#fff;color:#000;border-radius:8.8cqw;line-height:1;font-family:var(--font)}
+.card>*{position:absolute;white-space:nowrap;transition:opacity .4s}
+.card .ct{left:6%;top:7.2cqw;font-size:5.45cqw;font-weight:600;letter-spacing:-.018em}
+.card .cc{left:6%;top:15.3cqw;font-size:4.1cqw;color:#6E6E73}
+.card .ch{right:7.1%;top:7cqw;width:6.2cqw}
+.card .l{font-size:2.95cqw;color:#6E6E73}
+.card .v{font-size:4.1cqw;font-weight:500;font-variant-numeric:tabular-nums;transition:filter .3s,opacity .4s}
+.x1{left:6%}.x2{left:52.3%}
+.card .l.y1{top:38.5cqw}.card .v.y1{top:42.7cqw}.card .l.y2{top:48.9cqw}.card .v.y2{top:53cqw}
+@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+.nav{view-transition-name:leiste}
+::view-transition-group(karte){animation-duration:.7s;animation-timing-function:cubic-bezier(.2,.8,.2,1);z-index:2}
+.cam .cardbox{view-transition-name:karte}
+.hide .v{filter:blur(1.35cqw)}
+
+.pin{position:relative;height:100svh;min-height:540px;overflow:clip}
+.motion .pin{position:sticky;top:0}
+.motion .scene{height:var(--len)}
+.night{background:var(--night-bg);color:var(--night-fg)}
+.night .sub,.night .rows p{color:var(--night-fg2)}
+.ctr{text-align:center}.ctr .sub{margin-inline:auto}
+
+/* 1 · Von der Karte zum iPhone */
+.s1 .head{position:absolute;inset:0 0 auto;padding:max(112px,15svh) 24px 0;z-index:3}
+.s1 h1{font-size:clamp(50px,10.4vw,168px);font-weight:750;letter-spacing:-.055em;line-height:.94}
+.s1 .sub{margin-top:clamp(16px,2.6svh,30px);max-width:31em}
+.s1 .acts{justify-content:center;margin-top:clamp(18px,3svh,32px)}
+.cam{position:absolute;left:50%;top:calc(50% + 28px);width:calc(var(--pw)*var(--z,1));aspect-ratio:1350/2760;margin-left:calc(var(--pw)*var(--z,1)/-2);margin-top:calc(var(--pw)*var(--z,1)*-1.0222);--pw:min(82vw,calc((100svh - 190px)*.489));transform-origin:50% 20.87%}
+.cam .phone{position:absolute;inset:0}
+.cam .cardbox{position:absolute;left:10%;top:20.87%;width:80%}
+.side{position:absolute;top:50%;width:calc(50% - var(--half));font-size:clamp(30px,4.5vw,68px);font-weight:700;letter-spacing:-.04em;line-height:1.02;--half:calc((100svh - 190px)*.28)}
+.side.l{left:0;text-align:right;padding-right:10px;color:#8B8B98}.side.r{right:0;padding-left:10px}
+
+/* 2 · Auslesen */
+.s2 .head{position:absolute;inset:0 0 auto;padding:max(92px,11svh) 24px 0}
+.s2 .h2{font-size:clamp(36px,5.4vw,80px)}
+.work{position:absolute;inset:calc(11svh + 120px) 0 4svh;display:grid;grid-template-columns:1fr 1fr;align-items:center;justify-items:center;max-width:1160px;margin-inline:auto;padding-inline:24px}
+.paper{--w:min(40vw,44svh,410px);position:relative;width:var(--w);aspect-ratio:.74;background:#FBFAF7;color:#26262B;border-radius:5px;padding:8% 9%;font-size:calc(var(--w)*.0345);line-height:1.5;overflow:clip;box-shadow:0 1px 2px rgba(20,22,60,.08),var(--shadow)}
+.paper b{font-size:1.5em;letter-spacing:-.02em}
+.paper p{margin-top:1.3em}
+.paper i{display:block;height:.42em;border-radius:9px;background:#DDDBD4;margin-top:.75em}
+.paper table{width:100%;border-collapse:collapse;margin-top:1.3em}
+.paper td{padding:.42em 0;border-top:1px solid #DDDBD4}
+.paper td+td{text-align:right}
+.hit{border-radius:.35em;padding:.1em .3em;margin:-.1em -.3em;font-weight:600;transition:background .25s,color .25s;white-space:nowrap}
+.hit.on{background:#D9DBFD;color:#2E35B8}
+.beam{position:absolute;left:0;right:0;top:0;height:22%;background:linear-gradient(transparent,rgba(91,99,245,.3));border-bottom:2px solid var(--brand)}
+.res{width:min(100%,520px);position:relative}
+.stat{position:absolute;left:0;right:0;top:-58px;text-align:center;font-size:17px;font-weight:600;color:var(--night-fg2);font-variant-numeric:tabular-nums}
+.fly{position:absolute;left:0;top:0;z-index:5;background:var(--brand);color:#fff;font-weight:600;line-height:1;white-space:nowrap;border-radius:99px;padding:.5em .8em;transform-origin:0 0;opacity:0;pointer-events:none;box-shadow:0 14px 34px -8px rgba(0,0,0,.6)}
+.s2 .res .v{opacity:0;transition:opacity .2s}
+.s2 .res .v.in{opacity:1}
+
+/* 3 · Makro */
+.s3{background:var(--soft)}
+.macro{position:absolute;left:50%;top:43%;width:min(86vw,96svh,860px);transform:translate(-50%,-50%)}
+.macro .card{box-shadow:var(--shadow)}
+.f1 .card>:not(.ct):not(.cc),.f2 .card>:not(.num){opacity:.13}
+.caps{position:absolute;inset:auto 0 0;padding:90px 24px max(5svh,28px);text-align:center;background:linear-gradient(transparent,var(--soft) 42%)}
+.caps>div{grid-area:1/1}
+.motion .caps{display:grid;align-items:end}
+.motion .caps>div{opacity:0;translate:0 22px;transition:opacity .4s,translate .6s var(--ease);pointer-events:none}
+.motion .caps>.on{opacity:1;translate:0 0;pointer-events:auto}
+.caps .h2{font-size:clamp(32px,4.9vw,72px)}
+.caps .sub{margin:14px auto 0}
+.eye{position:absolute;right:0;top:-84px;width:60px;height:60px;border-radius:50%;background:var(--card);color:var(--fg);box-shadow:0 0 0 1px var(--line),var(--shadow);display:grid;place-items:center;transition:opacity .4s}
+.eye svg{width:30px}.eye .sl{opacity:0}.eye[aria-pressed=true] .sl{opacity:1}
+.f1 .eye,.f2 .eye{opacity:0;pointer-events:none}
+
+/* 4 · Countdown */
+.s4 .pin{background:var(--brand);color:#fff}
+.s4 .head{position:absolute;inset:0 0 auto;padding:max(88px,11svh) 24px 0}
+.s4 .h2{font-size:clamp(34px,4.9vw,72px)}
+.days{position:absolute;left:0;right:0;top:45%;transform:translateY(-50%);text-align:center;font-weight:700;font-size:min(39svh,46vw);letter-spacing:-.07em;line-height:.8;font-variant-numeric:tabular-nums}
+.days small{display:block;font-size:clamp(18px,2vw,26px);font-weight:600;letter-spacing:-.01em;line-height:1.2;margin-top:clamp(18px,3.4svh,36px)}
+.rail{position:absolute;left:50%;bottom:0;height:88px;width:calc(61*var(--d));--d:clamp(18px,2.1vw,30px);background:repeating-linear-gradient(90deg,rgba(255,255,255,.5) 0 2px,transparent 2px var(--d)) 0 100%/100% 20px no-repeat}
+.rail span{position:absolute;bottom:36px;transform:translateX(-50%);white-space:nowrap;font-size:14px;font-weight:600}
+.rail span::after{content:"";position:absolute;left:50%;top:calc(100% + 2px);width:4px;height:34px;border-radius:3px;background:#fff;margin-left:-1px}
+.needle{position:absolute;left:50%;bottom:0;width:4px;height:30px;border-radius:4px 4px 0 0;background:#1D1D1F;margin-left:-1px}
+.bans{position:absolute;left:50%;bottom:112px;width:min(92vw,460px);height:84px;transform:translateX(-50%)}
+.ban{position:absolute;inset:0;display:flex;align-items:center;gap:14px;padding:0 18px;border-radius:28px;background:#fff;color:#1d1d1f;font-size:16px;line-height:1.35;box-shadow:0 24px 50px -18px rgba(14,15,60,.55);opacity:0;transform:translateY(70px) scale(.92);transition:transform .6s var(--ease),opacity .4s}
+.ban img{width:46px;border-radius:12px}.ban b{display:block}
+.ban span{flex:1}.ban small{color:#636368;align-self:flex-start;margin-top:19px;font-size:14px}
+.ban>*{transition:opacity .25s}.ban.old>*{opacity:0}
+.ban.on{opacity:1;transform:translateY(calc(var(--b)*-11px)) scale(calc(1 - var(--b)*.055))}
+
+/* 5 · iPhone und Uhr */
+.s5 .head{position:absolute;inset:0 0 auto;padding:max(88px,11svh) 24px 0}
+.s5 .h2{font-size:clamp(36px,5.4vw,80px)}
+.dev{position:absolute;left:50%;top:0}
+.dev.p{width:min(60vw,calc(58svh*.489));margin-left:calc(min(60vw,58svh*.489)/-2);top:calc(max(88px,11svh) + clamp(40px,6vw,88px) + 8svh);transform-origin:50% 0}
+.dev.w{width:min(52vw,calc(50svh*.636));margin-left:calc(min(52vw,50svh*.636)/-2);top:32svh;aspect-ratio:560/880}
+.dev.w .ws{position:absolute;left:12.86%;top:21.82%;width:74.28%;height:56.36%;border-radius:20%/17%}
+.dev.w .wf{position:absolute;inset:0;width:100%;height:100%}
+.tag{position:absolute;width:min(19vw,230px);top:48svh}
+.tag h3{font-size:clamp(26px,2.8vw,40px)}.tag p{color:var(--night-fg2);margin-top:10px}
+.tag.a{left:max(24px,calc(50vw - 620px))}.tag.b{right:max(24px,calc(50vw - 620px))}
+
+/* Satz, Daten, Schluss */
+.say{font-size:clamp(50px,10.4vw,168px);font-weight:750;letter-spacing:-.055em;line-height:.96;text-wrap:balance}
+.motion .say span{opacity:.14;transition:opacity .5s}.motion .say span.on{opacity:1}
+.spec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 clamp(28px,6vw,100px);margin:clamp(40px,5vw,72px) 0 0}
+.spec dt,.spec dd{margin:0;padding:24px 0;border-top:1px solid var(--line)}
+.spec dt{font-size:20px;font-weight:650;letter-spacing:-.015em}
+.spec dd{color:var(--fg2)}
+.end{padding-bottom:var(--gap)}
+
+/* Handy und hochkante Tablets (gleiche Abfrage wie small() im Skript) */
+@media(max-width:800px),(max-aspect-ratio:4/5){
+  .side{left:0!important;right:0;width:auto;text-align:center!important;padding:0 20px!important;font-size:clamp(26px,8.2vw,44px)}
+  .side.l{top:78px}.side.r{top:calc(78px + 1.05em)}
+  .cam{--pw:min(74vw,calc((100svh - 220px)*.489));top:calc(50% + 72px)}
+  .work{grid-template-columns:1fr;inset:calc(96px + 19vw) 0 12px;align-content:center;row-gap:46px}
+  .paper{--w:min(66vw,25svh)}
+  .res{width:min(88vw,38svh)}
+  .stat{top:-34px;font-size:15px}
+  #res .l{font-size:3.6cqw}
+  .s2 .head{padding-top:88px}.s2 .h2,.s5 .h2{font-size:clamp(32px,9vw,60px)}
+  .macro{width:88vw;top:38%}
+  .eye{width:52px;height:52px;top:-70px}
+  .days{font-size:min(26svh,58vw);top:44%}
+  .dev.p{top:calc(max(88px,11svh) + clamp(36px,10vw,66px)*2.2 + 3svh);width:min(56vw,calc(48svh*.489));margin-left:calc(min(56vw,48svh*.489)/-2)}
+  .dev.w{top:30svh;width:min(52vw,calc(38svh*.636));margin-left:calc(min(52vw,38svh*.636)/-2)}
+  .tag{top:auto;bottom:max(24px,4svh);width:calc(50% - 30px)}
+  .tag p{font-size:15px;line-height:1.4;margin-top:6px}.tag h3{font-size:22px}
+  .tag.a{left:22px}.tag.b{right:22px}
+  .spec{grid-template-columns:minmax(0,1fr)}
+  .spec dt{padding-bottom:0}.spec dd{border:0;padding-top:6px}
+}
+html:not(.motion) .caps{position:relative;background:none;padding-block:0 64px}
+html:not(.motion) .s3 .pin{height:auto;padding-top:190px}
+html:not(.motion) .macro{position:relative;left:auto;top:auto;margin-inline:auto;transform:none!important}
+html:not(.motion) .caps>div{margin-top:36px}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+<div class="bar" id="bar"><header class="nav">
+  <a class="logo" href="index.html" aria-label="Stacs – zur Startseite"><svg viewBox="148 178 728 644" aria-hidden="true"><rect class="a" x="245.5" y="178.25" width="533" height="182" rx="59.8"/><rect class="b" x="197.4" y="275.75" width="629.2" height="195" rx="67.6"/><rect class="c" x="148" y="387.55" width="728" height="434.2" rx="111.8"/><rect class="d" x="259.8" y="654.05" width="196.3" height="42.9" rx="21.45"/></svg><span>Stacs</span></a>
+  <nav aria-label="Hauptnavigation" style="display:flex"><a class="lnk" href="index.html#funktionen">Funktionen</a><a class="lnk" href="index.html#datenschutz">Datenschutz</a><a class="lnk" href="index.html#preise">Preise</a><a class="lnk" href="index.html#fragen">Fragen</a></nav>
+  <a class="ico lang" id="lang" href="en/produkt.html" hreflang="en" lang="en" data-lang-link aria-label="English">EN</a>
+  <button class="ico" id="theme" type="button" aria-label="Dunkle Darstellung" data-theme-btn><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
+  <button class="ico menu" type="button" popovertarget="mp" aria-label="Menü"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9h16M4 15h16"/></svg></button>
+  <a class="btn" href="https://e5bba3fa.sibforms.com/serve/MUIFAEM5h24ho_tqaVOu3bQgTe63n6MKzNenMjv598CE-kOdM9DdDM36blrZJHV9L15P1_tpuy1YskqFQ7BePSGqT4OgpFtZ8AVH6qW1kIYHthbvvSEApoe4cSN5lycxmDAC6JxuV83OAv0CrXfRmG_zR4SS488RpI_SzRpFX0S2tVFkJPGOJf4htkBVp9_FSEERErPY0EEfpCAYJw==" data-cta="kurz">Beta testen</a>
+<div class="mp" id="mp" popover><nav aria-label="Menü"><a href="index.html#funktionen">Funktionen</a><a href="index.html#datenschutz">Datenschutz</a><a href="index.html#ueber-mich">Über mich</a><a href="index.html#preise">Preise</a><a href="index.html#fragen">Fragen</a></nav><a href="en/produkt.html" hreflang="en" lang="en" data-lang-link>English</a><button type="button" data-theme-btn>Dunkle Darstellung</button></div>
+</header></div>
+
+<main id="inhalt">
+<section class="scene s1 night" style="--len:280vh" data-s="1"><div class="pin">
+ <div class="head ctr"><h1>Eine Karte genügt.</h1><p class="sub">Mit genau den Nummern, nach denen dich gerade jemand fragt.</p><div class="acts"><a class="btn" href="https://e5bba3fa.sibforms.com/serve/MUIFAEM5h24ho_tqaVOu3bQgTe63n6MKzNenMjv598CE-kOdM9DdDM36blrZJHV9L15P1_tpuy1YskqFQ7BePSGqT4OgpFtZ8AVH6qW1kIYHthbvvSEApoe4cSN5lycxmDAC6JxuV83OAv0CrXfRmG_zR4SS488RpI_SzRpFX0S2tVFkJPGOJf4htkBVp9_FSEERErPY0EEfpCAYJw==" data-cta>Beta kostenlos testen</a></div></div>
+ <p class="side l">Bis eben im&nbsp;Ordner.</p><p class="side r">Jetzt auf deinem&nbsp;iPhone.</p>
+ <div class="cam" id="cam"><div class="phone"><img class="scr" src="bilder/01-stapel-gross.webp" alt="Stacs auf dem iPhone: Karten als Stapel, oben der Personalausweis" fetchpriority="high"><img class="frm" src="bilder/rahmen.webp" alt=""></div><div class="cardbox"><div class="card"><span class="ct">Personalausweis</span><span class="cc">Ausweise</span><svg class="ch" viewBox="2 3 20 18" fill="#6155F5" aria-hidden="true"><path d="M12 20.5S3 15.2 3 8.9A4.9 4.9 0 0 1 12 6.2 4.9 4.9 0 0 1 21 8.9C21 15.2 12 20.5 12 20.5z"/></svg><span class="l x1 y1">Ausweisnummer</span><span class="v x1 y1">L01X00T47</span><span class="l x2 y1">Name</span><span class="v x2 y1">Max Mustermann</span><span class="l x1 y2">Ablaufdatum</span><span class="v x1 y2">15.01.2027</span><span class="l x2 y2">Behörde</span><span class="v x2 y2">Stadt Berlin</span></div></div></div>
+</div></section>
+
+<section class="scene s2 night" style="--len:420vh" data-s="2"><div class="pin">
+ <div class="head ctr"><h2 class="h2">Aus Papier wird eine Karte.</h2></div>
+ <div class="work">
+  <div class="paper" id="paper" aria-hidden="true"><b class="hit" data-to="0">Muster AG</b><p>Versicherungsschein<br>Privathaftpflicht</p><table><tr><td>Versicherungsnummer</td><td><span class="hit" data-to="1">PH-881 204 77</span></td></tr><tr><td>Name</td><td><span class="hit" data-to="2">Max Mustermann</span></td></tr><tr><td>Ablaufdatum</td><td><span class="hit" data-to="3">31.12.2027</span></td></tr></table><i style="width:94%"></i><i style="width:88%"></i><i style="width:97%"></i><i style="width:61%"></i><i style="width:92%;margin-top:2em"></i><i style="width:84%"></i><i style="width:38%"></i><div class="beam" id="beam"></div></div>
+  <div class="res" id="res"><p class="stat" id="stat">Text wird erkannt …</p><div class="cardbox"><div class="card"><span class="ct">Haftpflicht</span><span class="cc">Versicherungen</span><svg class="ch" viewBox="2 3 20 18" fill="none" stroke="#8A8A8E" stroke-width="1.8" aria-hidden="true"><path d="M12 20.5S3 15.2 3 8.9A4.9 4.9 0 0 1 12 6.2 4.9 4.9 0 0 1 21 8.9C21 15.2 12 20.5 12 20.5z"/></svg><span class="l x1 y1">Versicherer</span><span class="v x1 y1">Muster AG</span><span class="l x2 y1">Nummer</span><span class="v x2 y1">PH-881 204 77</span><span class="l x1 y2">Name</span><span class="v x1 y2">Max Mustermann</span><span class="l x2 y2">Ablaufdatum</span><span class="v x2 y2">31.12.2027</span></div></div></div>
+ </div>
+</div></section>
+
+<section class="night sec" style="padding-top:clamp(56px,8vw,110px)"><div class="wrap"><div class="rows" style="margin-top:0">
+ <div class="rv"><h3>Ohne Internet</h3><p>Das Auslesen läuft direkt auf deinem iPhone, sogar im Flugmodus.</p></div>
+ <div class="rv"><h3>Apple Intelligence</h3><p>Auf unterstützten iPhones liest Apple Intelligence aus, auf allen anderen die Texterkennung.</p></div>
+ <div class="rv"><h3>Gerade geschnitten</h3><p>Fotos schneidet Stacs auf Wunsch automatisch gerade zu.</p></div>
+</div></div></section>
+
+<section class="scene s3" style="--len:400vh" data-s="3"><div class="pin" id="macropin">
+ <div class="macro" id="macro"><div class="cardbox"><div class="card"><span class="ct">Personalausweis</span><span class="cc">Ausweise</span><svg class="ch" viewBox="2 3 20 18" fill="#6155F5" aria-hidden="true"><path d="M12 20.5S3 15.2 3 8.9A4.9 4.9 0 0 1 12 6.2 4.9 4.9 0 0 1 21 8.9C21 15.2 12 20.5 12 20.5z"/></svg><span class="l x1 y1">Ausweisnummer</span><span class="v x1 y1">L01X00T47</span><span class="l x2 y1">Name</span><span class="v x2 y1">Max Mustermann</span><span class="l x1 y2">Ablaufdatum</span><span class="v x1 y2">15.01.2027</span><span class="l x2 y2">Behörde</span><span class="v x2 y2">Stadt Berlin</span></div></div><button class="eye" id="eye" type="button" aria-pressed="false" aria-label="Werte verdecken"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/><path class="sl" d="M4.5 4.5l15 15"/></svg></button></div>
+ <div class="caps"><div class="on"><h2 class="h2">Auf einen Blick gefunden.</h2><p class="sub">Titel und Stapel stehen oben, damit du im Kartenstapel nicht suchen musst.</p></div><div><h2 class="h2">Groß genug zum Vorlesen.</h2><p class="sub">Die Nummer, nach der die Hotline fragt. Ablesen oder mit einem Tipp kopieren.</p></div><div><h2 class="h2">Zeigen, ohne zu verraten.</h2><p class="sub">Ein Tipp aufs Auge verdeckt alle Werte. Probier es aus.</p></div></div>
+</div></section>
+
+<section class="scene s4 on-brand" style="--len:440vh" data-s="4"><div class="pin">
+ <div class="head ctr"><h2 class="h2">Kein Ablaufdatum mehr verpassen.</h2></div>
+ <p class="days" aria-hidden="true"><span id="num">61</span><small id="unit">Tage bis zum Ablaufdatum</small></p>
+ <div class="bans" id="bans"></div>
+ <div class="rail" id="rail" aria-hidden="true"><span style="left:0">15. November</span><span style="left:calc(30*var(--d))">15. Dezember</span><span style="left:calc(54*var(--d))">8. Januar</span><span style="left:calc(61*var(--d))">15. Januar</span></div><div class="needle" aria-hidden="true"></div>
+</div></section>
+
+<section class="scene s5 night" style="--len:320vh" data-s="5"><div class="pin">
+ <div class="head ctr"><h2 class="h2">Ohne die App zu suchen.</h2></div>
+ <div class="dev p" id="dp"><div class="phone"><img class="scr" src="bilder/06-widgets-gross.webp" loading="lazy" alt="Stacs-Widgets auf dem Home-Bildschirm"><img class="frm" src="bilder/rahmen.webp" alt=""></div></div>
+ <div class="dev w" id="dw"><img class="ws" src="bilder/07-watch.webp" loading="lazy" alt="Stacs auf der Apple Watch"><img class="wf" src="bilder/watch-rahmen-gross.webp" loading="lazy" alt=""></div>
+ <div class="tag a" id="ta"><h3>Widgets</h3><p>Karte oder Stapel mit einem Tipp öffnen. Auf Wunsch zeigt ein Widget die Werte einer Karte.</p></div>
+ <div class="tag b" id="tb"><h3>Apple Watch</h3><p>Nummern am Handgelenk ablesen, das iPhone bleibt in der Tasche.</p></div>
+</div></section>
+
+<section class="sec"><div class="wrap"><h2 class="say" id="say"><span>Stacs</span> <span>sammelt</span> <span>keine</span> <span>Daten.</span></h2><p class="sub rv">Kein Konto, keine eigenen Server, kein Tracking. Dein iPhone verlässt nur, was du selbst sendest. <a href="index.html#datenschutz">Mehr zum Datenschutz</a></p></div></section>
+
+<section class="sec" style="padding-top:0" id="daten"><div class="wrap"><h2 class="h2 rv">Alles im Überblick.</h2>
+ <dl class="spec"><dt>iPhone</dt><dd>Ab iOS 26, auch auf dem iPhone Duo</dd><dt>Apple Watch</dt><dd>Ab watchOS 26: Series 6 oder neuer, SE ab 2. Generation, Ultra</dd><dt>Auslesen</dt><dd>Apple Intelligence auf iPhone 15 Pro, iPhone 16 oder neuer. Texterkennung auf allen anderen iPhones. Beides offline.</dd><dt>Erinnerungen</dt><dd>Am Datum selbst, 1 Tag, 1 oder 2 Wochen, 1 oder 2 Monate vorher oder an einem eigenen Datum</dd><dt>Senden</dt><dd>Als Kopie für Stacs oder als PDF, auf Wunsch mit Passwort</dd><dt>Sicherung</dt><dd>Über das iCloud-Backup deines iPhones oder als Datei mit Passwort</dd><dt>Sprachen</dt><dd>Deutsch und Englisch</dd><dt>Preis</dt><dd>Alle Funktionen kostenlos, mit bis zu 5 Karten. Unbegrenzt viele Karten im Abo für 1,99 € im Monat oder 12,99 € im Jahr, oder einmalig 39,99 € für immer. <a href="index.html#preise">Preise ansehen</a></dd></dl>
+</div></section>
+
+<section class="end on-brand"><div class="wrap"><h2 class="h2 rv">Deine erste Karte wartet.</h2><p class="sub rv" data-z="schluss">Trag deine E-Mail-Adresse ein, und ich schicke dir eine Einladung zur Beta, solange Plätze frei sind.</p><div class="acts rv"><a class="btn white" href="https://e5bba3fa.sibforms.com/serve/MUIFAEM5h24ho_tqaVOu3bQgTe63n6MKzNenMjv598CE-kOdM9DdDM36blrZJHV9L15P1_tpuy1YskqFQ7BePSGqT4OgpFtZ8AVH6qW1kIYHthbvvSEApoe4cSN5lycxmDAC6JxuV83OAv0CrXfRmG_zR4SS488RpI_SzRpFX0S2tVFkJPGOJf4htkBVp9_FSEERErPY0EEfpCAYJw==" data-cta>Beta kostenlos testen</a><a class="btn line" href="index.html">Zur Startseite</a></div></div></section>
+</main>
+<footer id="support"><div class="wrap">
+ <div class="fc">
+  <div><a class="logo" href="index.html" aria-label="Stacs – zur Startseite"><svg viewBox="148 178 728 644" aria-hidden="true"><rect class="a" x="245.5" y="178.25" width="533" height="182" rx="59.8"/><rect class="b" x="197.4" y="275.75" width="629.2" height="195" rx="67.6"/><rect class="c" x="148" y="387.55" width="728" height="434.2" rx="111.8"/><rect class="d" x="259.8" y="654.05" width="196.3" height="42.9" rx="21.45"/></svg><span>Stacs</span></a><p style="max-width:280px;margin-top:8px">Dein Kartenstapel für Ausweise, Verträge, Versicherungen und Dokumente.</p><a class="ig" href="https://www.instagram.com/stacs.app/" target="_blank" rel="noopener" aria-label="Stacs auf Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.15" fill="currentColor" stroke="none"/></svg></a></div>
+  <div><h3>Produkt</h3><ul><li><a href="index.html#funktionen">Funktionen</a></li><li><a href="index.html#datenschutz">Datenschutz</a></li><li><a href="index.html#preise">Preise</a></li><li><a href="index.html#fragen">Fragen</a></li><li><a href="index.html#ueber-mich">Über mich</a></li></ul></div>
+  <div><h3>Support</h3><ul><li><a href="mailto:hello@stacs.app">hello@stacs.app</a></li><li>Antwort meist innerhalb von 24 Stunden</li></ul></div>
+  <div><h3>Rechtliches</h3><ul><li><a href="rechtliches.html#impressum">Impressum</a></li><li><a href="rechtliches.html#datenschutzerklaerung">Datenschutzerklärung</a></li><li><a href="rechtliches.html#nutzungsbedingungen">Nutzungsbedingungen</a></li><li><a href="barrierefreiheit.html">Barrierefreiheit</a></li></ul></div>
+ </div>
+ <div class="fb"><span>© 2026 Ben Turlach</span><span>Apple, iPhone, Apple Watch und Face ID sind Marken der Apple Inc.</span></div>
+</div></footer>
+<script>
+(function(){
+var root=document.documentElement,$=function(s){return document.querySelector(s)},all=function(s,e){return [].slice.call((e||document).querySelectorAll(s))};
+var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!calm)root.classList.add('motion');
+var cl=function(x){return x<0?0:x>1?1:x},k=function(p,a,b){return cl((p-a)/(b-a))},ez=function(x){return x*x*(3-2*x)},mix=function(a,b,t){return a+(b-a)*t};
+var smallQ=matchMedia('(max-width:800px),(max-aspect-ratio:4/5)'),small=function(){return smallQ.matches};
+
+// 1 · Kamera fährt von der Karte zurück, das iPhone erscheint um sie herum
+var cam=$('#cam'),h1=$('.s1 .head'),ph1=$('#cam .phone'),sides=all('.side'),c1=$('#cam .card');
+var camW,camZ;
+function camSize(){cam.style.setProperty('--z',1);camW=cam.offsetWidth;camZ=Math.min(innerWidth*(small()?1.02:.74),1180)/(camW*.8);cam.style.setProperty('--z',camZ)}
+function s1(p){
+  var w=camW,H=w*2760/1350,vh=cam.parentNode.offsetHeight,t=ez(k(p,0,.68)),big=camZ;
+  // Das Gerät ist in der größten Stufe angelegt und wird nur verkleinert: bleibt scharf, auch beim Seitenübergang
+  var topEnd=cam.offsetTop+H*big/2-H/2+H*.2087,headEnd=Math.max(vh*.6,h1.offsetHeight+34);
+  cam.style.transform='translateY('+(H*.2913*(big-1)+mix(headEnd-topEnd,0,t))+'px) scale('+Math.pow(1/big,t)+')';
+  ph1.style.opacity=ez(k(p,.34,.62));
+  var o=1-k(p,.04,.24);h1.style.opacity=o;h1.style.visibility=o?'visible':'hidden';h1.style.transform='translateY('+-70*k(p,.02,.26)+'px)';
+  sides.forEach(function(e,i){var q=ez(k(p,.6+i*.1,.76+i*.1));e.style.opacity=q;e.style.transform='translate('+(small()?0:(i?1:-1)*50*(1-q))+'px,'+(small()?0:-50)+'%)'});
+}
+
+// 2 · Angaben lösen sich vom Papier und landen auf der Karte
+var paper=$('#paper'),beam=$('#beam'),res=$('#res'),stat=$('#stat'),pin2=$('.s2 .pin'),hits=all('.hit'),vals=all('#res .v'),path=[];
+var fly=hits.map(function(h){var f=document.createElement('span');f.className='fly';f.setAttribute('aria-hidden','true');f.textContent=h.textContent;pin2.appendChild(f);return f});
+function measure(){
+  paper.style.transform=res.style.transform='none';
+  var o=pin2.getBoundingClientRect();
+  path=hits.map(function(h,i){
+    var a=h.getBoundingClientRect(),b=vals[i].getBoundingClientRect(),fs=parseFloat(getComputedStyle(vals[i]).fontSize),sc=parseFloat(getComputedStyle(h).fontSize)/fs;
+    fly[i].style.fontSize=fs+'px';
+    return {x0:a.left-o.left-fs*.5*sc,y0:a.top-o.top-fs*.25*sc,x1:b.left-o.left-fs*.8,y1:b.top-o.top-fs*.5,s:sc}
+  });
+  var r=res.getBoundingClientRect();path.dx=o.left+o.width/2-(r.left+r.width/2);path.dy=o.top+o.height*(small()?.54:.6)-(r.top+r.height/2);path.k=Math.min(small()?1.04:1.35,innerWidth*.9/r.width,o.height*.42/r.height);
+}
+function s2(p){
+  var sw=k(p,.04,.34),ph=paper.offsetHeight,n=0;
+  beam.style.transform='translateY('+mix(-ph*.22,ph*.8,sw)+'px)';beam.style.opacity=sw>0&&sw<1?1:0;
+  hits.forEach(function(h,i){
+    h.classList.toggle('on',sw*ph*1.02>h.offsetTop+h.offsetHeight);
+    var a=.37+i*.085,q=k(p,a,a+.17),t=ez(q),m=path[i];
+    if(q>=1)n++;
+    fly[i].style.opacity=q>0&&q<1?Math.min(1,q*9,(1-q)*9):0;
+    fly[i].style.transform='translate('+mix(m.x0,m.x1,t)+'px,'+(mix(m.y0,m.y1,t)-Math.sin(t*Math.PI)*46)+'px) scale('+mix(m.s,1,t)+')';
+    vals[i].classList.toggle('in',q>.93);
+  });
+  stat.textContent=n===4?'4 Angaben übernommen':'Text wird erkannt …';stat.style.opacity=k(p,.05,.1);
+  var e=ez(k(p,.82,.97));
+  paper.style.opacity=1-e;paper.style.transform=small()?'translateY('+-60*e+'px)':'translateX('+-120*e+'px) rotate('+-4*e+'deg)';
+  res.style.transform='translate('+path.dx*e+'px,'+path.dy*e+'px) scale('+mix(1,path.k,e)+')';
+}
+
+// 3 · Makro: Titel, Nummer, ganze Karte
+var macro=$('#macro'),caps=all('.caps>div'),eye=$('#eye'),mcard=$('#macro .card'),step=-1,own=false;
+all('.x1.y1',mcard).forEach(function(e){e.classList.add('num')});
+function hide(on){mcard.classList.toggle('hide',on);eye.setAttribute('aria-pressed',on)}
+// Mit der Tastatur erreicht, bevor das Auge sichtbar ist: zur passenden Stelle springen
+eye.addEventListener('focus',function(){if(calm||step===2)return;var s=document.querySelector('.s3');requestAnimationFrame(function(){scrollTo({top:s.getBoundingClientRect().top+scrollY+(s.offsetHeight-innerHeight)*.79,behavior:'instant'})})});
+eye.addEventListener('click',function(){own=true;hide(!mcard.classList.contains('hide'))});
+function s3(p){
+  var w=macro.offsetWidth,h=mcard.offsetHeight,z=small()?[1.62,2.1]:[1.55,2.15];
+  var A=[.29,.19,z[0]],B=[small()?.235:.21,.69,z[1]],C=[.5,.5,Math.min(small()?1:.86,(innerHeight*(small()?.38:.43)-150)*2/h)],a=ez(k(p,.26,.42)),b=ez(k(p,.58,.74));
+  var v=A.map(function(x,i){return mix(mix(x,B[i],a),C[i],b)});
+  macro.style.transform='translate(-50%,-50%) translate('+(.5-v[0])*w*v[2]+'px,'+(.5-v[1])*h*v[2]+'px) scale('+v[2]+')';
+  var n=p<.34?0:p<.66?1:2;
+  if(n!==step){step=n;own=false;caps.forEach(function(c,i){c.classList.toggle('on',i===n);c.style.visibility=''});macro.classList.toggle('f1',n===0);macro.classList.toggle('f2',n===1)}
+  if(!own)hide(p>.84&&!calm);
+}
+
+// 4 · Countdown, Texte wie in den Mitteilungen der App
+var N=[['In 2 Monaten',61],['In 1 Monat',31],['In 1 Woche',7],['Heute',0]],num=$('#num'),unit=$('#unit'),rail=$('#rail');
+$('#bans').innerHTML=N.map(function(n){return '<div class="ban"><img src="bilder/icon.png" alt=""><span><b>Personalausweis</b>'+n[0]+': Ablaufdatum (15.01.2027)</span><small>jetzt</small></div>'}).join('');
+var bans=all('.ban');
+// bei jeder Erinnerung kurz stehen bleiben
+var K=[[0,61],[.2,61],[.36,31],[.5,31],[.64,7],[.76,7],[.88,0],[1,0]];
+function s4(p){
+  var d=0;for(var i=1;i<K.length;i++)if(p<=K[i][0]){d=mix(K[i-1][1],K[i][1],ez((p-K[i-1][0])/(K[i][0]-K[i-1][0])));break}
+  var r=Math.round(d);num.textContent=r;unit.textContent=r===0?'Heute läuft der Ausweis ab':r===1?'Tag bis zum Ablaufdatum':'Tage bis zum Ablaufdatum';
+  rail.style.transform='translateX('+-(61-d)/61*rail.offsetWidth+'px)';
+  var on=N.filter(function(n){return d<=n[1]+.3}).length;if(p<.06)on=0;
+  bans.forEach(function(b,i){b.classList.toggle('on',i<on);b.style.setProperty('--b',Math.max(0,on-1-i));b.classList.toggle('old',i<on-1)});
+}
+
+// 5 · iPhone macht Platz, die Uhr kommt aus der Nahaufnahme
+var dp=$('#dp'),dw=$('#dw'),ta=$('#ta'),tb=$('#tb');
+function s5(p){
+  var a=ez(k(p,0,.22)),b=ez(k(p,.36,.74)),u=small()?innerWidth*.235:Math.min(innerWidth*.125,190);
+  dp.style.transform='translateX('+-u*b+'px) translateY('+mix(160,0,a)+'px) scale('+mix(1.12,small()?.8:.94,Math.max(a*.5,b))+')';
+  dw.style.transform='translateX('+mix(innerWidth*.75,small()?u:u*1.05,b)+'px) scale('+mix(2.1,small()?.86:1,b)+')';
+  dw.style.opacity=k(p,.36,.42);
+  ta.style.opacity=k(p,.14,.26);tb.style.opacity=k(p,.66,.8);
+}
+
+var F={1:s1,2:s2,3:s3,4:s4,5:s5},sc=all('.scene').map(function(e){return {e:e,f:F[e.dataset.s],p:-1}}),bar=$('#bar'),say=all('#say span'),run=false;
+function goal(s){var r=s.e.getBoundingClientRect();s.see=r.top<innerHeight&&r.bottom>0;return cl(-r.top/(r.height-innerHeight))}
+function frame(){
+  run=false;var more=false;
+  bar.classList.toggle('scrolled',scrollY>40);
+  bar.classList.toggle('over',all('.on-brand').some(function(e){var b=e.getBoundingClientRect();return b.top<42&&b.bottom>42}));
+  if(calm)return;
+  sc.forEach(function(s){
+    var g=goal(s);if(s.p===g)return;
+    // sanft nachziehen, außerhalb des Bildes direkt setzen
+    if(s.p<0||!s.see||Math.abs(g-s.p)<.0006)s.p=g;else{s.p+=(g-s.p)*.16;more=true}
+    s.f(s.p);
+  });
+  var y=$('#say').getBoundingClientRect(),q=cl((innerHeight*.86-y.top)/(innerHeight*.5));say.forEach(function(x,i){x.classList.toggle('on',q>(i+.6)/4.6)});
+  if(more)ask();
+}
+function ask(){if(!run){run=true;requestAnimationFrame(frame)}}
+function layout(){camSize();measure();sc.forEach(function(s){s.p=calm?(s.f===s1?0:1):goal(s);s.f(s.p)});ask()}
+addEventListener('scroll',ask,{passive:true});addEventListener('resize',layout);addEventListener('load',layout);
+if(document.fonts)document.fonts.ready.then(layout);layout();
+if(!calm){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.12});all('.rv').forEach(function(e){io.observe(e)})}
+})();
+</script>
+<script src="leiste.js"></script>
+<script src="ziel.js"></script>
+</body>
+</html>
