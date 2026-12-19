@@ -56,7 +56,10 @@
 
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{margin:0;background:var(--bg) var(--page);color:var(--fg);font:17px/1.55 var(--font);-webkit-font-smoothing:antialiased;overflow-x:clip}
+/* Safari zeigt hinter seinen Leisten die Farbe von body: ganz oben wie der erste Abschnitt (--top), sonst Grundfarbe (Klasse „unten“, leiste.js) */
+html,body{background:var(--top,var(--bg))}html.unten{--top:var(--bg)}
+main{background:var(--bg)}
+body{margin:0;color:var(--fg);font:17px/1.55 var(--font);-webkit-font-smoothing:antialiased;overflow-x:clip}
 img{display:block;max-width:100%;height:auto}
 h1,h2,h3,p,ul,figure{margin:0;padding:0}
 ul{list-style:none}
@@ -175,6 +178,7 @@ footer p{color:var(--fg2)}
 /* Abstand zu beiden Rändern, sonst färbt Safari seine Leisten (siehe leiste.js) */
 @media(max-width:800px),(hover:none){.motion .pin{top:12px;height:calc(100svh - 24px);min-height:516px}}
 .motion .scene{height:var(--len)}
+html:not(.unten){--top:var(--night-bg)}
 .night{background:var(--night-bg);color:var(--night-fg)}
 .night .sub,.night .rows p{color:var(--night-fg2)}
 .ctr{text-align:center}.ctr .sub{margin-inline:auto}
@@ -478,7 +482,7 @@ if(document.fonts)document.fonts.ready.then(layout);layout();
 if(!calm){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.12});all('.rv').forEach(function(e){io.observe(e)})}
 })();
 </script>
-<script src="leiste.js?v=579"></script>
+<script src="leiste.js?v=581"></script>
 <script src="../ziel.js"></script>
 </body>
 </html>

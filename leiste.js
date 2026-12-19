@@ -16,7 +16,8 @@
   function tint(){
     wait=false;var c='';
     se.forEach(function(e){var b=e.getBoundingClientRect();if(b.top<=1&&b.bottom>1)c=bg(e)});
-    if(!c||c==='transparent'||c==='rgba(0, 0, 0, 0)')c=bg(document.body);
+    if(!c||c==='transparent'||c==='rgba(0, 0, 0, 0)')c=bg(document.querySelector('main'));
+    r.classList.toggle('unten',scrollY>innerHeight);
     if(c!==last){last=c;tc.forEach(function(t){t.content=c})}
   }
   function later(){if(!wait){wait=true;requestAnimationFrame(tint)}}
@@ -27,14 +28,14 @@
   /* Handy/Tablet: Safari (ab iOS 26) malt seine Leisten einfarbig, sobald etwas Klebendes (sticky) mit Farbe den oberen
      oder unteren Rand berührt, und behält die Farbe danach. Deshalb klebt hier alles nur, solange es wirklich angeheftet
      ist; davor liegt es normal im Fluss, danach mit festem Versatz an derselben Stelle. */
-  var flat=matchMedia('(max-width:800px),(hover:none)'),kl=[].slice.call(document.querySelectorAll('.sc,.pin')),ks=[],kw=false;
+  var flat=matchMedia('(max-width:800px),(hover:none)'),kl=[].slice.call(document.querySelectorAll('.pin')),ks=[],kw=false;
   function messen(){
     kl.forEach(function(e){e.style.position='';e.style.top=''});
     ks=!flat.matches?[]:kl.filter(function(e){return getComputedStyle(e).position==='sticky'}).map(function(e){return {e:e,s:parseFloat(getComputedStyle(e).top)||0,pin:e.classList.contains('pin'),z:''}});
     ks.forEach(function(k){k.e.style.position='relative';k.e.style.top='0px'});
     ks.forEach(function(k){
       var e=k.e,p=k.p=e.parentNode,c=getComputedStyle(p);
-      // offsetTop statt Rechteck: Karten sind gedreht und skaliert
+      // offsetTop statt Rechteck: unabhängig von Drehung und Skalierung
       k.n=e.offsetTop-(e.offsetParent===p?0:p.offsetTop);k.h=e.offsetHeight;
       k.m=Math.max(0,p.offsetHeight-parseFloat(c.paddingBottom)-parseFloat(getComputedStyle(e).marginBottom)-k.n-k.h);
     });
