@@ -182,10 +182,12 @@ h1 span{display:block}
 /* Der Anfang tritt wie eine Karte zurück, die Geschichte legt sich darüber */
 .open{background:var(--night-bg)}
 .motion .hero{position:sticky;transform-origin:50% 100%}
+/* Handy/Tablet: nichts Farbiges klebt am Bildschirmrand, sonst färbt Safari (ab iOS 26) seine Leisten damit */
+@media(max-width:800px),(hover:none){.motion .hero{position:relative}}
 .open .story{position:relative;z-index:2}
 
 /* Geschichte: Warteschleife läuft mit dem Scrollen */
-.story{background:var(--night-bg);color:var(--night-fg)}
+.story{background:var(--night-bg);color:var(--night-fg)}.story.full{background:var(--brand)}
 .flood{position:absolute;inset:0;background:var(--brand);clip-path:inset(50%)}
 .story .pin{max-width:none;position:relative}.ph{position:relative;width:100%;max-width:1192px;margin-inline:auto}
 .motion .ask .w{overflow:visible}.motion .ask .w>span{transition:opacity .3s,transform .5s var(--ease);opacity:0;transform:translateY(.25em)}.motion .ask .w>.said{opacity:1;transform:none}
@@ -455,7 +457,7 @@ footer p{color:var(--fg2)}
 </section>
 
 <section class="story dk" id="geschichte" aria-label="The story behind Stacs">
- <div class="pin wrap"><div class="flood" id="flood"></div>
+ <div class="flood" id="flood"></div><div class="pin wrap">
   <div class="ph a on"><div class="clock" id="clock" aria-hidden="true">15:00</div><h2 class="h2">15 minutes on hold.</h2><p class="sub">I was in the car, stuck on hold with my internet provider for a quarter of an hour. Then someone finally picked up.</p></div>
   <div class="ph b"><p class="h2 ask"><span class="ln">“Your customer</span><span class="ln">number, please?”</span></p><p class="sub">Of course I didn’t have it with me – and without it, nothing could be done. Time wasted, problem unsolved.</p></div>
   <div class="ph c"><div class="num"><div class="ttl">Internet</div><div class="cat">Contracts</div><small>Customer Number</small><strong id="nr">4711 0815 23</strong><button class="btn" id="copy" type="button"><span aria-live="polite">Copy</span></button></div><p class="sub">That day, the idea for Stacs was born: all your important numbers safely on your iPhone, right at hand when you need them.</p></div>
@@ -601,6 +603,7 @@ if(!calm)root.classList.add('motion');
    Jeder Eintrag: goal() liefert den Sollwert aus der Scrollposition, draw(p) zeichnet. Der Istwert zieht sanft nach.
    Ohne Bewegung („Bewegung reduzieren“) zeichnet jeder Eintrag einmal seinen fertigen Zustand. */
 var cl=function(x){return x<0?0:x>1?1:x},k=function(p,a,b){return cl((p-a)/(b-a))},ez=function(x){return x*x*(3-2*x)},mix=function(a,b,t){return a+(b-a)*t};
+var flat=matchMedia('(max-width:800px),(hover:none)'); // wie im Stylesheet: Anfang scrollt einfach weg
 var small=function(){return innerWidth<=800},box=function(e){return e.getBoundingClientRect()};
 
 // Überschriften in Wörter teilen (Text bleibt für VoiceOver vollständig lesbar)
@@ -630,7 +633,7 @@ function drawHero(){
 }
 item(hero,function(){return cl(scrollY/Math.max(1,hero.offsetHeight))},function(p){
   heroP=p;drawHero();
-  var q=calm?0:ez(k(p,.25,1));hero.style.transform='scale('+(1-.1*q)+')';hero.style.borderRadius=56*k(q,0,.3)+'px';hero.style.visibility=p>=1?'hidden':'';
+  var q=calm||flat.matches?0:ez(k(p,.25,1));hero.style.transform='scale('+(1-.1*q)+')';hero.style.borderRadius=56*k(q,0,.3)+'px';hero.style.visibility=p>=1?'hidden':'';
 },0);
 
 // Geschichte: Wartezeit, Frage Wort für Wort, dann flutet die Markenfarbe aus der Karte
@@ -641,8 +644,10 @@ item(story,function(){var r=box(story);return cl(-r.top/(r.height-innerHeight))}
   ph.forEach(function(e,i){e.classList.toggle('on',i===n);e.classList.toggle('past',i<n)});
   said.forEach(function(e,i){e.classList.toggle('said',p>.41+i*.04)});
   // beginnt genau hinter der Karte und wächst bis an den Rand
-  var P=flood.parentNode,c=$('.num'),w=P.offsetWidth,h=P.offsetHeight,x=(w-c.offsetWidth)/2+4,y=c.offsetTop+c.parentNode.offsetTop+4;
-  flood.style.clipPath=f?'inset('+mix(y,0,f)+'px '+mix(x,0,f)+'px '+mix(h-y-c.offsetHeight+8,0,f)+'px round '+mix(34,0,f)+'px)':'inset(50%)';
+  // Fläche liegt im Abschnitt, nicht im angehefteten Teil: so reicht das Blau auch unter die Browserleisten (m = Überstand)
+  var P=$('.story .pin'),c=$('.num'),m=160,w=P.offsetWidth,d=box(P).top-box(story).top,h=story.offsetHeight,x=(w-c.offsetWidth)/2+4,y=d+c.offsetTop+c.parentNode.offsetTop+4;
+  var u=Math.max(0,d-m),l=Math.max(0,h-d-P.offsetHeight-m);story.classList.toggle('full',f===1);
+  flood.style.clipPath=f===1?'none':f?'inset('+mix(y,u,f)+'px '+mix(x,0,f)+'px '+mix(h-y-c.offsetHeight+8,l,f)+'px round '+mix(34,0,f)+'px)':'inset(50%)';
 },1);
 
 // Foto → Karte
@@ -693,7 +698,7 @@ function frame(now){
 function ask(){if(!run){run=true;requestAnimationFrame(frame)}}
 function layout(){
   // höher als das Fenster (Handy): erst durchscrollen, dann anheften
-  hero.style.top=Math.min(0,innerHeight-hero.offsetHeight)+'px';
+  hero.style.top=flat.matches?'':Math.min(0,innerHeight-hero.offsetHeight)+'px';
   items.forEach(function(s){s.p=calm?s.end:s.goal();s.draw(s.p)});ask();
 }
 addEventListener('scroll',ask,{passive:true});
