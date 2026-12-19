@@ -24,5 +24,34 @@
   var mo=new MutationObserver(later);mo.observe(r,{attributes:true,attributeFilter:['data-theme']});
   var st=document.querySelector('.story');if(st)mo.observe(st,{attributes:true,attributeFilter:['class']});
   later();
+  /* Handy/Tablet: Safari (ab iOS 26) malt seine Leisten einfarbig, sobald etwas Klebendes (sticky) mit Farbe den oberen
+     oder unteren Rand berührt, und behält die Farbe danach. Deshalb klebt hier alles nur, solange es wirklich angeheftet
+     ist; davor liegt es normal im Fluss, danach mit festem Versatz an derselben Stelle. */
+  var flat=matchMedia('(max-width:800px),(hover:none)'),kl=[].slice.call(document.querySelectorAll('.sc,.pin')),ks=[],kw=false;
+  function messen(){
+    kl.forEach(function(e){e.style.position='';e.style.top=''});
+    ks=!flat.matches?[]:kl.filter(function(e){return getComputedStyle(e).position==='sticky'}).map(function(e){return {e:e,s:parseFloat(getComputedStyle(e).top)||0,pin:e.classList.contains('pin'),z:''}});
+    ks.forEach(function(k){k.e.style.position='relative';k.e.style.top='0px'});
+    ks.forEach(function(k){
+      var e=k.e,p=k.p=e.parentNode,c=getComputedStyle(p);
+      // offsetTop statt Rechteck: Karten sind gedreht und skaliert
+      k.n=e.offsetTop-(e.offsetParent===p?0:p.offsetTop);k.h=e.offsetHeight;
+      k.m=Math.max(0,p.offsetHeight-parseFloat(c.paddingBottom)-parseFloat(getComputedStyle(e).marginBottom)-k.n-k.h);
+    });
+    kleben();
+  }
+  function kleben(){
+    kw=false;
+    ks.map(function(k){
+      var y=k.p.getBoundingClientRect().top+k.n,d=k.s-y;
+      if(d>=k.m)return 'ende';
+      return d>=0||y+k.h<innerHeight-(k.pin?6:24)?'fest':'frei';
+    }).forEach(function(z,i){
+      var k=ks[i];if(k.z===z)return;k.z=z;
+      k.e.style.position=z==='fest'?'sticky':'relative';k.e.style.top=z==='fest'?'':z==='ende'?k.m+'px':'0px';
+    });
+  }
+  function kl2(){if(ks.length&&!kw){kw=true;requestAnimationFrame(kleben)}}
+  addEventListener('scroll',kl2,{passive:true});addEventListener('resize',messen);addEventListener('load',messen);flat.addEventListener('change',messen);messen();
   m.addEventListener('click',function(e){if(e.target.closest('a')&&m.hidePopover)m.hidePopover()});
 })();

@@ -203,6 +203,8 @@ h1 span{display:block}
 .num .btn{min-height:46px;margin-top:22px;font-size:16px;padding:0 20px;min-width:118px}
 .motion .story{height:300vh}
 .motion .story .pin{position:sticky;top:0;height:100svh;min-height:0;padding-block:72px 24px;overflow:clip}
+/* Abstand zu beiden Rändern, sonst färbt Safari seine Leisten (siehe leiste.js) */
+@media(max-width:800px),(hover:none){.motion .story .pin{top:12px;height:calc(100svh - 24px);padding-block:60px 12px}}
 .motion .ph{grid-area:1/1;align-self:center;opacity:0;translate:0 40px;visibility:hidden;transition:opacity .5s,translate .7s var(--ease),visibility 0s .5s}
 .motion .ph.past{translate:0 -40px}
 .motion .ph.on{opacity:1;translate:0 0;visibility:visible;transition-delay:0s}
@@ -227,8 +229,6 @@ html:not(.motion) .story .c{background:var(--brand);margin-inline:-24px;padding:
 .stack::after{content:"";display:block;height:24vh}
 .sc{position:sticky;top:calc(88px + var(--i)*var(--tab));height:var(--h);margin-bottom:calc((2 - var(--i))*var(--tab));border-radius:clamp(34px,4.6vw,64px);overflow:clip;transform-origin:50% 0;transform:scale(var(--k,1))}
 .sc+.sc{margin-top:40px}
-/* Handy/Tablet: Karte klebt erst, wenn sie ganz im Bild ist (.fest, siehe frame), sonst färbt Safari seine untere Leiste damit */
-@media(max-width:800px),(hover:none){.js .sc:not(.fest){position:static}}
 .sc.s0{background:var(--s3);color:var(--s-ink)}.sc.s1{background:var(--s2);color:var(--s-ink)}.sc.s2{background:var(--brand);color:#fff}
 .motion .sc{transform:perspective(1500px) scale(var(--k,1)) rotateX(var(--x,0deg))}
 .sc .tab{height:var(--tab);display:flex;align-items:center;justify-content:space-between;padding-inline:clamp(26px,4vw,56px);font-size:19px;font-weight:650;letter-spacing:-.01em}
@@ -393,7 +393,7 @@ footer p{color:var(--fg2)}
   .stackhead{grid-template-columns:minmax(0,1fr)}.doc{font-size:8px}
   .lift{transform:translate3d(0,4%,70px) scale(1.1)}
   .kv{margin-top:30px}
-  .stack{--tab:54px;--h:clamp(480px,calc(100svh - 218px),640px)}
+  .stack{--tab:54px;--h:clamp(410px,calc(100svh - 218px),640px)}
   .stack.wrap{padding-inline:12px}
   .sc{top:calc(82px + var(--i)*var(--tab))}
   .sc .tab{font-size:17px}
@@ -686,8 +686,6 @@ function frame(now){
   run=false;var more=false;
   bar.classList.toggle('scrolled',scrollY>40);
   bar.classList.toggle('over',all('section.on-brand').some(function(e){var b=box(e);return b.top<42&&b.bottom>42}));
-  // muss vor dem Anheftpunkt umschalten; auf kurzen Bildschirmen spätestens genau dort
-  if(flat.matches)sc.map(function(e){var b=box(e);return b.bottom<innerHeight-2||b.top<=parseFloat(getComputedStyle(e).top)+1}).forEach(function(v,i){sc[i].classList.toggle('fest',v)});
   if(calm)return;
   if(intro<1){if(t0===null)t0=now;var x=cl((now-t0-250)/1100);intro=1-Math.pow(1-x,4);more=true;drawHero()}
   if(Math.abs(mx-tilt[0])+Math.abs(my-tilt[1])>.004&&heroP<1){tilt[0]+=(mx-tilt[0])*.08;tilt[1]+=(my-tilt[1])*.08;more=true;drawHero()}
@@ -712,7 +710,7 @@ if(!calm&&matchMedia('(hover:hover)').matches)hero.addEventListener('pointermove
 if(!calm){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.15});all('.rv,.tx').forEach(function(e){io.observe(e)})}
 })();
 </script>
-<script src="../leiste.js"></script>
+<script src="leiste.js?v=579"></script>
 <script src="../ziel.js"></script>
 </body>
 </html>
