@@ -1,10 +1,10 @@
 /* Wohin die Hauptknöpfe führen. EINE Stelle für alle drei Phasen:
-   'anmeldung'  Formular, Ben verschickt die Einladung (Stand der Entscheidung vom 13.12.2026, steht so auch fest im HTML)
-   'testflight' direkt zu TestFlight (TESTFLIGHT eintragen; Link liegt in stacs_business/entwuerfe, erst nach Ja einsetzen)
+   'anmeldung'  Formular, Ben verschickt die Einladung (bis 24.12.2026)
+   'testflight' direkt zu TestFlight (seit 24.12.2026, steht so auch fest im HTML)
    'appstore'   nach dem Start
    Nur im Entwurf: ?ziel=testflight oder ?ziel=appstore zeigt die anderen Phasen. */
 (function(){
-var PHASE='anmeldung',TESTFLIGHT='',APPSTORE='https://apps.apple.com/app/id6844689888';
+var PHASE='testflight',TESTFLIGHT='https://testflight.apple.com/join/TJuT9Tqb',APPSTORE='https://apps.apple.com/app/id6844689888';
 var v=new URLSearchParams(location.search).get('ziel');if(v)PHASE=v;
 var T={
  testflight:{kurz:'Beta testen',knopf:'Beta kostenlos testen',hinweis:'Bis zu 5 Karten kostenlos. Für iPhone ab iOS 26, installiert über Apples App TestFlight.',

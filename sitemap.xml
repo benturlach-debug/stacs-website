@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url><loc>https://stacs.app/</loc><lastmod>2026-12-18</lastmod><xhtml:link rel="alternate" hreflang="de" href="https://stacs.app/"/><xhtml:link rel="alternate" hreflang="en" href="https://stacs.app/en/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://stacs.app/en/"/></url>
-  <url><loc>https://stacs.app/en/</loc><lastmod>2026-12-18</lastmod><xhtml:link rel="alternate" hreflang="de" href="https://stacs.app/"/><xhtml:link rel="alternate" hreflang="en" href="https://stacs.app/en/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://stacs.app/en/"/></url>
-  <url><loc>https://stacs.app/produkt.html</loc><lastmod>2026-12-18</lastmod><xhtml:link rel="alternate" hreflang="de" href="https://stacs.app/produkt.html"/><xhtml:link rel="alternate" hreflang="en" href="https://stacs.app/en/produkt.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://stacs.app/en/produkt.html"/></url>
-  <url><loc>https://stacs.app/en/produkt.html</loc><lastmod>2026-12-18</lastmod><xhtml:link rel="alternate" hreflang="de" href="https://stacs.app/produkt.html"/><xhtml:link rel="alternate" hreflang="en" href="https://stacs.app/en/produkt.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://stacs.app/en/produkt.html"/></url>
-  <url><loc>https://stacs.app/rechtliches.html</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://stacs.app/</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="de" href="https://stacs.app/"/><xhtml:link rel="alternate" hreflang="en" href="https://stacs.app/en/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://stacs.app/en/"/></url>
+  <url><loc>https://stacs.app/en/</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="de" href="https://stacs.app/"/><xhtml:link rel="alternate" hreflang="en" href="https://stacs.app/en/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://stacs.app/en/"/></url>
+  <url><loc>https://stacs.app/produkt.html</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="de" href="https://stacs.app/produkt.html"/><xhtml:link rel="alternate" hreflang="en" href="https://stacs.app/en/produkt.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://stacs.app/en/produkt.html"/></url>
+  <url><loc>https://stacs.app/en/produkt.html</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="de" href="https://stacs.app/produkt.html"/><xhtml:link rel="alternate" hreflang="en" href="https://stacs.app/en/produkt.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://stacs.app/en/produkt.html"/></url>
+  <url><loc>https://stacs.app/rechtliches.html</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://stacs.app/barrierefreiheit.html</loc><lastmod>2026-12-18</lastmod></url>
 </urlset>
