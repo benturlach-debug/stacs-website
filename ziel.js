@@ -28,13 +28,11 @@ var TE={
 T=(document.documentElement.lang==='en'?TE:T)[PHASE];
 if(!T)return;
 var all=function(q){return [].slice.call(document.querySelectorAll(q))};
-var iphone=/iPhone/.test(navigator.userAgent),url=PHASE==='appstore'?APPSTORE:TESTFLIGHT;
+var url=PHASE==='appstore'?APPSTORE:TESTFLIGHT;
 all('[data-cta]').forEach(function(a){
   a.textContent=T[a.dataset.cta||'knopf'];
-  // Am Computer lässt sich nichts laden: dort zum QR-Code
-  var ende=a.closest('#laden');
-  a.href=url&&(iphone||ende)?url:(document.getElementById('laden')?'#laden':'index.html#laden');
-  if(ende&&!url)a.hidden=true;
+  // Auf jedem Gerät direkt zum Ziel (User 24.12.2026), der QR-Code bleibt unten im Abschnitt #laden
+  if(url)a.href=url;else if(a.closest('#laden'))a.hidden=true;else a.href=document.getElementById('laden')?'#laden':'index.html#laden';
 });
 all('[data-z]').forEach(function(e){if(T[e.dataset.z])e.textContent=T[e.dataset.z]});
 if(PHASE==='appstore')all('[data-nur=beta]').forEach(function(e){e.hidden=true});
