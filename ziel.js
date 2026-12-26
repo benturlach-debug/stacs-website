@@ -4,7 +4,7 @@
    'appstore'   nach dem Start
    Nur im Entwurf: ?ziel=testflight oder ?ziel=appstore zeigt die anderen Phasen. */
 (function(){
-var PHASE='testflight',TESTFLIGHT='https://testflight.apple.com/join/TJuT9Tqb',APPSTORE='https://apps.apple.com/app/id6844689888';
+var PHASE='testflight',TESTFLIGHT='https://testflight.apple.com/join/bEXtdKt2',APPSTORE='https://apps.apple.com/app/id6844689888';
 var v=new URLSearchParams(location.search).get('ziel');if(v)PHASE=v;
 var T={
  testflight:{kurz:'Beta testen',knopf:'Beta kostenlos testen',hinweis:'Bis zu 5 Karten kostenlos. Für iPhone ab iOS 26, installiert über Apples App TestFlight.',
